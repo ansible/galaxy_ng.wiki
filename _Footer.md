@@ -1,0 +1,1 @@
+Sponsored by [Red Hat, Inc.](https://redhat.com)
