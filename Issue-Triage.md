@@ -1,10 +1,12 @@
 ## Creating an Issue
 
-Each new issue should have 4 status labels, a milestone, and a project.
+Each new issue should have 4 status labels, a project and a milestone.
 
 Issue labels are grouped into the following 4 categories: area, status, priority and type. A new issue will have 4 labels, one from each category.
 
-If the area label is one of api, client or importer, assign the issue to the `backend` project. If the area label is frontend, assign it to the `frontend` project, and assign infrastructure issues to the `infrastructure` project. 
+If the area label is one of api, client or importer, associate the issue to the `backend` project. If the area label is frontend, associate it to the `frontend` project, and associate infrastructure issues to the `infrastructure` project. 
+
+New issues may be added to current sprint milestone or a subsequent sprint depending on level of effort and available resources. If you're not sure which milestone to assign an issue, check with the sprint captain or leave it unassigned.   
 
 ## Tracking Issue Status
 
