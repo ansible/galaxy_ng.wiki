@@ -19,6 +19,6 @@ The following list shows the progression of the status label through each phase 
 3. `status/QE-ready` - Added by developer after a PR has been reviewed and ready for the QE team to review. Replaces `status/in-progress`.
 5. `status/ready-for-release` - Added by QE engineer. Indicates automated testing is in place and green. Replaces `status/QE-ready`.
 
-## Closing Issues
+## Closing an Issue
 
 To help the team track the status of work throughout a sprint, issues should generally only be closed by the sprint captain. This especially applies to issues requiring a PR, in which case the issue should not be automatically closed when a PR is merged.
