@@ -59,7 +59,7 @@ The following is for developers working on Red Hat's Automation Hub Software-as-
 
     Execute the following code:
 
-    .. code-block:: python console 
+    .. code-block:: python
 
         >>> from pulp_ansible.app.models import AnsibleRepository, AnsibleDistribution
         >>> repo = AnsibleRepository.objects.create(name='automation-hub')
