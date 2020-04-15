@@ -88,7 +88,7 @@ Additional development adjustments
 
     through Django shell (`./compose run --rm api manage shell`), use the following commands
 
-    .. code-block:: python console
+    .. code-block:: python
 
         >>> from galaxy_ng.app.models.auth import User, Group
         >>> user = User.objects.get(username="ansible-insights")
