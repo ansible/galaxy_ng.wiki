@@ -2,53 +2,55 @@ The following is for developers working on Red Hat's Automation Hub Software-as-
 
 Containerized development environment configuration is loaded from ``.compose.env`` script. To start working with development environment you should configure it. The easiest way to configure it is by copying an example script ``.compose.env.example``:
 
-    .. code-block:: console
+.. code-block:: console
     
-      $ cp .compose.env.example .compose.env
+  $ cp .compose.env.example .compose.env
 
 By default development environment is configured to run in ``insights`` mode, which requires 3rd party authentication provider. You can configured it to ``standalone`` mode by changing ``COMPOSE_PROFILE`` variable to standalone mode::
 
     export COMPOSE_PROFILE=standalone
 
 
-1. Build docker image
+#. Build docker image:
 
-    .. code-block:: console
+   .. code-block:: console
 
-        $ ./compose build
+     $ ./compose build
 
-2. Start database and redis services
+#. Start database and redis services:
 
-    .. code-block:: console
+   .. code-block:: console
 
-        $ ./compose up -d postgres redis
+     $ ./compose up -d postgres redis
 
-3. Run migrations
+#. Run migrations:
 
-    .. code-block:: console
+   .. code-block:: console
 
-        $ ./compose run --rm api manage migrate
+     $ ./compose run --rm api manage migrate
 
-4. Import initial data (via fixture)
+#. Import initial data:
 
-    .. code-block:: console
+   Default way (via fixture):
+
+   .. code-block:: console
    
-         $ ./compose run --rm -e PULP_FIXTURE_DIRS='["/app/dev/automation-hub"]' \
-         > api manage loaddata initial_data.json
+       $ ./compose run --rm -e PULP_FIXTURE_DIRS='["/app/dev/automation-hub"]' \
+       > api manage loaddata initial_data.json
 
-5. Import initial data (manually)
+   Alternative way (manually):
 
-6. Create superuser.
+   #. Create superuser.
 
-    Default username and password used for development environment is `admin` \ `admin`.
+      Default username and password used for development environment is `admin` \ `admin`.
 
-    .. code-block:: console
+      .. code-block:: console
 
         $ ./compose run --rm api manage createsuperuser
 
-    Example output:
+      Example output:
 
-    .. code-block:: text 
+      .. code-block:: text 
 
         Username: admin
         Email address: admin@example.com
@@ -60,17 +62,17 @@ By default development environment is configured to run in ``insights`` mode, wh
         Bypass password validation and create user anyway? [y/N]: y
         Superuser created successfully.
 
-7. Create `pulp_ansible` repository and distribution
+   #. Create `pulp_ansible` repository and distribution
 
-    Open Django shell.
+      Open Django shell.
 
-    .. code-block:: console
+      .. code-block:: console
 
         $ ./compose run --rm api manage shell
 
-    Execute the following code:
+      Execute the following code:
 
-    .. code-block:: python
+      .. code-block:: python
 
         >>> from pulp_ansible.app.models import AnsibleRepository, AnsibleDistribution
         >>> repo = AnsibleRepository.objects.create(name='automation-hub')
@@ -78,28 +80,32 @@ By default development environment is configured to run in ``insights`` mode, wh
         <AnsibleDistribution: automation-hub>
         >>> # Press <CTRL+D> to exit.
 
-8. Start services
+#. Start services
 
-    In background:
+   In background:
 
-    .. code-block:: console
+   .. code-block:: console
 
-        $ ./compose up -d
+     $ ./compose up -d
 
-    In foreground:
+   In foreground:
 
-    .. code-block:: console
+   .. code-block:: console
 
-        $ ./compose up
+     $ ./compose up
 
 Additional development adjustments
-``````````````````````````````````
+----------------------------------
 
-- Assign user to the `system:partner-engineers` group:
+- Assign user to the `system:partner-engineers` group.
 
-    through Django shell (`./compose run --rm api manage shell`), use the following commands
+  #. Start Django shell::
+    
+     ./compose run --rm api manage shell, 
 
-    .. code-block:: python
+  #. Use the following commands:
+
+     .. code-block:: python
 
         >>> from galaxy_ng.app.models.auth import User, Group
         >>> user = User.objects.get(username="ansible-insights")
@@ -108,7 +114,7 @@ Additional development adjustments
         >>> user.save()
 
 Additional development dependencies
-``````````````````````````````````
+-----------------------------------
 
 When running docker environment, the project's parent directory is mounted into container as ``/app``. All projects listed in ``DEV_SOURCE_PATH`` environment variable are installed in editable mode (``pip install -e``) in the container. To load additional projects such as ``galaxy-importer`` or ``pulp_ansible`` into the container from host file system you should clone them into the parent directory relative to your ``galaxy_ng`` working copy location. 
 
