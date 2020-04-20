@@ -1,5 +1,16 @@
 The following is for developers working on Red Hat's Automation Hub Software-as-a-Service offering. If you want to learn more about this offering, `view the introduction <https://www.ansible.com/products/automation-hub>`_.
 
+Containerized development environment configuration is loaded from ``.compose.env`` script. To start working with development environment you should configure it. The easiest way to configure it is by copying an example script ``.compose.env.example``:
+
+    .. code-block:: console
+    
+      $ cp .compose.env.example .compose.env
+
+By default development environment is configured to run in ``insights`` mode, which requires 3rd party authentication provider. You can configured it to ``standalone`` mode by changing ``COMPOSE_PROFILE`` variable to standalone mode::
+
+    export COMPOSE_PROFILE=standalone
+
+
 1. Build docker image
 
     .. code-block:: console
@@ -95,3 +106,24 @@ Additional development adjustments
         >>> pe_group = Group.objects.get(name="system:partner-engineers")
         >>> user.groups.add(pe_group)
         >>> user.save()
+
+Additional development dependencies
+``````````````````````````````````
+
+When running docker environment, the project's parent directory is mounted into container as ``/app``. All projects listed in ``DEV_SOURCE_PATH`` environment variable are installed in editable mode (``pip install -e``) in the container. To load additional projects such as ``galaxy-importer`` or ``pulp_ansible`` into the container from host file system you should clone them into the parent directory relative to your ``galaxy_ng`` working copy location. 
+
+For example you want to work on ``galaxy-importer`` project and run development environment with your changes made locally. Assuming your current working directory is ``galaxy_ng``.
+
+1. Clone ``galaxy-importer`` to parent directory::
+
+    $ git clone https://github.com/ansible/galaxy-importer.git ../galaxy-importer
+
+2. Add ``galaxy-importer`` to ``DEV_SOURCE_PATH`` variable in your ``.compose.env`` file::
+
+    export DEV_SOURCE_PATH='galaxy_ng:galaxy-importer'
+
+3. Recreate your development environment::
+
+    $ ./compose down
+    $ ./compose up -d
+
