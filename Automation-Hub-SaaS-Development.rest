@@ -101,7 +101,7 @@ Additional development adjustments
 
   #. Start Django shell::
     
-     ./compose run --rm api manage shell, 
+     ./compose run --rm api manage shell
 
   #. Use the following commands:
 
