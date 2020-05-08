@@ -1,15 +1,20 @@
-The following is for developers working on Red Hat's Automation Hub Software-as-a-Service offering. If you want to learn more about this offering, `view the introduction <https://www.ansible.com/products/automation-hub>`_.
-
-Containerized development environment configuration is loaded from ``.compose.env`` script. To start working with development environment you should configure it. The easiest way to configure it is by copying an example script ``.compose.env.example``:
+Getting Started
+---------------
+Our containerized development environment configuration is loaded from the ``.compose.env`` script. You'll first need to configure it, and the easiest way to do that is by copying an example script ``.compose.env.example``:
 
 .. code-block:: console
     
   $ cp .compose.env.example .compose.env
 
-By default development environment is configured to run in ``insights`` mode, which requires 3rd party authentication provider. You can configured it to ``standalone`` mode by changing ``COMPOSE_PROFILE`` variable to standalone mode::
+By default, the development environment is configured to run in ``insights`` mode, which requires 3rd party authentication provider. If you're working outside of the Red Hat cloud platform, you'll want to switch it to ``standalone`` mode by changing ``COMPOSE_PROFILE`` variable to standalone mode:
+
+.. code-block:: console
 
     export COMPOSE_PROFILE=standalone
 
+Run the Build Steps
+-------------------
+Now run the following steps to build the development environment:
 
 #. Build docker image:
 
@@ -94,8 +99,8 @@ By default development environment is configured to run in ``insights`` mode, wh
 
      $ ./compose up
 
-Additional development adjustments
-----------------------------------
+Post Build Setup
+----------------
 
 - Assign user to the `system:partner-engineers` group.
 
@@ -113,8 +118,8 @@ Additional development adjustments
         >>> user.groups.add(pe_group)
         >>> user.save()
 
-Additional development dependencies
------------------------------------
+Additional Dependencies
+-----------------------
 
 When running docker environment, the project's parent directory is mounted into container as ``/app``. All projects listed in ``DEV_SOURCE_PATH`` environment variable are installed in editable mode (``pip install -e``) in the container. To load additional projects such as ``galaxy-importer`` or ``pulp_ansible`` into the container from host file system you should clone them into the parent directory relative to your ``galaxy_ng`` working copy location. 
 
