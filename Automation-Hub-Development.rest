@@ -6,7 +6,7 @@ Our containerized development environment configuration is loaded from the ``.co
     
   $ cp .compose.env.example .compose.env
 
-By default, the development environment is configured to run in ``insights`` mode, which requires 3rd party authentication provider. If you're working outside of the Red Hat cloud platform, you'll want to switch it to ``standalone`` mode by changing ``COMPOSE_PROFILE`` variable to standalone mode:
+By default, the development environment is configured to run in *insights* mode, which requires a 3rd party authentication provider. If you're working outside of the Red Hat cloud platform, you'll want to switch it to *standalone* mode by modifying your ``.compose.env`` file, and setting the ``COMPOSE_PROFILE`` variable to ``standalone``, as shown in the following example: 
 
 .. code-block:: console
 
@@ -14,7 +14,7 @@ By default, the development environment is configured to run in ``insights`` mod
 
 Run the Build Steps
 -------------------
-Now run the following steps to build the development environment:
+Next, run the following steps to build your local development environment:
 
 #. Build docker image:
 
