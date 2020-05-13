@@ -1,6 +1,6 @@
 Welcome to the Galaxy NG project!
 
-## Contributing to Galaxy NG development
+## Contributing to GalaxyNG
 
 For instructions on setting up your development environment, [view Automation Hub Development](https://github.com/ansible/galaxy_ng/wiki/Automation-Hub-Development)
 
