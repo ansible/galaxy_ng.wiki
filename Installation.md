@@ -79,17 +79,12 @@ In the login dialog, use "admin" as the username, and the password supplied in y
 
 Once logged in, you will be taken to the Collections page, and presented with an empty list. Since the server was just installed, and the database is empty, there are no collections to display.
 
-To publish a collection to the server, you will first need a Namespace. Create a new Namespace by doing the following:
+To publish a collection to the server, you will first need a namespace. Create a new namespace using the following steps:
 
-1. Click on *Namespaces*.
-2. Click the *Create* button.
+1. Click on the *Namespaces* menu.
+2. Click the *Create* button at the top of the page.
 3. In the resulting dialog, enter a value for the *Name*. The value you enter must match the namespace value in the collection archive metadata that you will be publishing. 
 4. Leave the *Namespace Owners* field blank.
 5. Click the *Create* button.
 
 With the new namespace created, you will be taken to a page showing the collections available in the namespace. To publish the first collection, click on the *Upload collection* button in the top-right corner of the page. Using the dialog, choose the collection archive file from the local file system.
-
-
-For more information about Pulp Installer, view the [Pulp Installer Docs](https://pulp-ansible.readthedocs.io/en/latest/installation.html)
-
-For more information about Ansible playbooks, view the [Ansible docs site](https://docs.ansible.com)
