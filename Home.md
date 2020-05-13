@@ -9,6 +9,6 @@ For information on opening and tracking issues, please [view Issue Triage](https
 ## Using GalaxyNG
 If you're interested in installing and using a local GalaxyNG server, view our installation guide below. Keep in mind this is all new, and lots of features are in flight, so it's not production ready yet. Your feedback is welcome, so please [file any issues here](https://github.com/ansible/galaxy_ng/issues).
 
-- [Installation](https://github.com/ansible/galaxy_ng/wiki/Installation)
-  - [Logging in](https://github.com/ansible/galaxy_ng/wiki/Installation#logging-in)
-  - [Uploading a collection](https://github.com/ansible/galaxy_ng/wiki/Installation#uploading-a-collection)
+- [Installation](https://github.com/ansible/galaxy_ng/wiki/End-User-Installation)
+  - [Logging in](https://github.com/ansible/galaxy_ng/wiki/End-User-Installation#logging-in)
+  - [Uploading a collection](https://github.com/ansible/galaxy_ng/wiki/End-User-Installation#uploading-a-collection)
