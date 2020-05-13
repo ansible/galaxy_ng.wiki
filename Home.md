@@ -9,3 +9,5 @@ For information on opening and tracking issues, please [view Issue Triage](https
 ## Using Galaxy NG
 
 [Installation](https://github.com/ansible/galaxy_ng/wiki/Installation)
+  - [Logging in](https://github.com/ansible/galaxy_ng/wiki/Installation#logging-in)
+  - 
