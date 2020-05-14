@@ -11,4 +11,4 @@ If you're interested in installing and using a local GalaxyNG server, view our i
 
 - [Installation](https://github.com/ansible/galaxy_ng/wiki/End-User-Installation)
   - [Logging in](https://github.com/ansible/galaxy_ng/wiki/End-User-Installation#logging-in)
-  - [Uploading a collection](https://github.com/ansible/galaxy_ng/wiki/End-User-Installation#uploading-a-collection)
+  - [Publishing a collection](https://github.com/ansible/galaxy_ng/wiki/End-User-Installation#uploading-a-collection)
