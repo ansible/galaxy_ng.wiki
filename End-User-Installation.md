@@ -3,7 +3,7 @@ The following provides instructions for installing Galaxy NG on a virtual machin
 Future iterations will include support for installing from RPMs and installing to Kubernetes and OpenShift. 
 
 ## Requirements
-You will be using the Pulp Installer to complete the installation, so please review the requirements at [the Pulp Installer project](https://github.com/pulp/pulp_installer).
+You will be using the Pulp Installer to complete the installation, so please review the requirements at [the Pulp Installer project](https://github.com/pulp/pulp_installer#system-requirements).
 
 ## Installation Steps
 
