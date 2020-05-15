@@ -101,9 +101,9 @@ With the new namespace created, you will be taken to a page showing the collecti
 The collection archive will upload, and an import job will be started. You will be taken to the *My Imports* page where you can view the job output as it runs. During the import process the server analyzes the archive metadata, unpacks the archive, and runs `ansible-test` to analyze the content.
 
 ### Certify the collection
-After the import process completes the new collection version must be certified before it becomes accessible for search and download. To mark it as certified, do the following:
+After the import process completes, the new collection version must be certified before it's available for search and download. To mark it as certified, do the following:
 
-1. Access the Certification Dashboard by changing the path in the browser URL to ``/ui/certification-dashboard``
+1. Access the *Certification Dashboard* by changing the the browser path to ``/ui/certification-dashboard``
 2. Click the *Certify* button to the right of the collection version.
 
-Now click on the *Collections* menu, and you the new collection will be visisble.
+View the new collection by clicking on the *Collections* menu option, and on the subsequent page you now see a tile that you can click on.
