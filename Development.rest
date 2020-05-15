@@ -41,7 +41,7 @@ Next, run the following steps to build your local development environment:
    .. code-block:: console
    
        $ ./compose run --rm -e PULP_FIXTURE_DIRS='["/app/dev/automation-hub"]' \
-       > api manage loaddata initial_data.json
+        api manage loaddata initial_data.json
 
    Alternative way (manually):
 
