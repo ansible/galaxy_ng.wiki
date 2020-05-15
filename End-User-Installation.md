@@ -98,7 +98,7 @@ To publish a collection to the server, you will first need a namespace. Create a
 ### Upload the archive
 With the new namespace created, you will be taken to a page showing the collections available in the namespace. To publish the first collection, click on the *Upload collection* button in the top-right corner of the page. Using the dialog, choose the collection archive file from the local file system.
 
-The collection archive will upload, and an import job will be started. You will be taken to the *My Imports* page where you can view the job output as it runs. During the import process the server analyzes the archive metadata, unpacks the archive, and runs `ansible-test` to analyze the content.
+The collection archive will upload, and an import job will be started. You will be taken to the *My Imports* page where you can view the job output as it runs. During the import process the server analyzes the archive metadata, unpacks the archive, and analyzes the content.
 
 ### Certify the collection
 After the import process completes, the new collection version must be certified before it's available for search and download. To mark it as certified, do the following:
