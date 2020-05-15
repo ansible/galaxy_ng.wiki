@@ -106,4 +106,4 @@ After the import process completes, the new collection version must be certified
 1. Access the *Certification Dashboard* by changing the the browser path to ``/ui/certification-dashboard``
 2. Click the *Certify* button to the right of the collection version.
 
-View the new collection by clicking on the *Collections* menu option, and on the subsequent page you now see a tile that you can click on.
+View the new collection by clicking on the *Collections* menu option. The *Collections* page now contains a clickable tile for the newly published collection.
