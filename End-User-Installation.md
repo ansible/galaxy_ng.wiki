@@ -79,6 +79,14 @@ In the login dialog, use "admin" as the username, and the password supplied in y
 
 Once logged in, you will be taken to the Collections page, and presented with an empty list. Since the server was just installed, and the database is empty, there are no collections to display.
 
+---
+**NOTE**
+
+If you need an example collection, we suggest downloading [this demo collection from Community Galaxy](https://galaxy.ansible.com/newswangerd/collection_demo). Click the *Download tarball* link, and save it to your local file system. As you follow the steps in the *Create a namespace* section below, use *newswangerd* for the namespace name.
+
+---
+
+### Create a namespace
 To publish a collection to the server, you will first need a namespace. Create a new namespace using the following steps:
 
 1. Click on the *Namespaces* menu.
@@ -87,4 +95,15 @@ To publish a collection to the server, you will first need a namespace. Create a
 4. Leave the *Namespace Owners* field blank.
 5. Click the *Create* button.
 
+### Upload the archive
 With the new namespace created, you will be taken to a page showing the collections available in the namespace. To publish the first collection, click on the *Upload collection* button in the top-right corner of the page. Using the dialog, choose the collection archive file from the local file system.
+
+The collection archive will upload, and an import job will be started. You will be taken to the *My Imports* page where you can view the job output as it runs. During the import process the server analyzes the archive metadata, unpacks the archive, and runs `ansible-test` to analyze the content.
+
+### Certify the collection
+After the import process completes the new collection version must be certified before it becomes accessible for search and download. To mark it as certified, do the following:
+
+1. Access the Certification Dashboard by changing the path in the browser URL to ``/ui/certification-dashboard``
+2. Click the *Certify* button to the right of the collection version.
+
+Now click on the *Collections* menu, and you the new collection will be visisble.
