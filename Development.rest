@@ -47,7 +47,7 @@ Next, run the following steps to build your local development environment:
 
    #. Create superuser.
 
-      Default username and password used for development environment is `admin` \ `admin`.
+      Default username and password used for development environment is `admin` \ `admin`. If you want to use a different password, make sure to update `X_PULP_API_PASSWORD` in `galaxy_ng/app/settings.py`. Django settings can also be configured via environment variable by prefixing `PULP_` to the start of the variable name. For example `PULP_X_PULP_API_PASSWORD=NewPassword`. These environment variables can be placed in your .compose.env file where they will automatically be read by the `./compose` script. 
 
       .. code-block:: console
 
