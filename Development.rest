@@ -10,7 +10,7 @@ By default, the development environment is configured to run in *insights* mode,
 
 .. code-block:: console
 
-    export COMPOSE_PROFILE=standalone
+    COMPOSE_PROFILE=standalone
 
 Run the Build Steps
 -------------------
