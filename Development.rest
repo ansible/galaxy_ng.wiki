@@ -113,7 +113,7 @@ Post Build Setup
      .. code-block:: python
 
         >>> from galaxy_ng.app.models.auth import User, Group
-        >>> user = User.objects.get(username="ansible-insights")
+        >>> user = User.objects.get(username="admin")
         >>> pe_group = Group.objects.get(name="system:partner-engineers")
         >>> user.groups.add(pe_group)
         >>> user.save()
