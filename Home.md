@@ -15,7 +15,7 @@ For instructions on setting up your development environment, [view GalaxyNG Deve
 
 To run unit and functional tests, [view Running Tests](https://github.com/ansible/galaxy_ng/wiki/Running-Tests).
 
-
+For information on adding a change log entry to your PR that updates the project change log, view [Updating the Change Log](https://github.com/ansible/galaxy_ng/wiki/Updating-the-Change-Log).
 
 For information on opening and tracking issues, please [view Issue Triage](https://github.com/ansible/galaxy_ng/wiki/Issue-Triage).
 
