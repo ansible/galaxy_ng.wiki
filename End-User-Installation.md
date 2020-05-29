@@ -36,7 +36,7 @@ You will be using the Pulp Installer to complete the installation, so please rev
           galaxy-ng: {}
             # source_dir: "git+https://github.com/ansible/galaxy_ng.git#egg=galaxy-ng"
           pulp-container: {}
-        pulp_source_dir: "git+https://github.com/pulp/pulpcore.git@3.3.0#egg=pulpcore"
+        pulp_source_dir: "git+https://github.com/pulp/pulpcore.git@3.4.0#egg=pulpcore"
         pulp_api_workers: 4
       roles:
         - pulp-database
