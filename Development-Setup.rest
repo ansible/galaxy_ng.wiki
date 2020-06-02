@@ -12,6 +12,21 @@ By default, the development environment is configured to run in *insights* mode,
 
     COMPOSE_PROFILE=standalone
 
+Enable the UI
+-------------
+If you would like to develop using the UI simply do the following:
+
+#. Clone https://github.com/ansible/ansible-hub-ui
+
+#. Set ``ANSIBLE_HUB_UI_PATH`` in your ``.compose.env`` file to point to the location of the cloned UI repo. Absolute paths aren't required, but they're easier to set up. If you want to use a relative path, it has to be relative to ``dev/docker-compose.yml``
+
+   .. code-block:: console
+
+     ANSIBLE_HUB_UI_PATH='/absolute/path/to/ansible-hub-ui'
+
+#. Complete the rest of the steps in the next section. Once everything is running the UI can be accessed at http://localhost:8002
+
+
 Run the Build Steps
 -------------------
 Next, run the following steps to build your local development environment:
