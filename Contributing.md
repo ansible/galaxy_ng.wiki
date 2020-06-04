@@ -36,7 +36,7 @@ The following labels are allowed:
 * `Related-Bug`
 * `Related-Issue`
 
-In rare cases when commit does not reference any issue you may put `NoIssue` line in commit message.
+In rare cases when commit does not reference any issue you may put `No-Issue` line in commit message.
 
 2. Commit that references one or multiple issues must have a change log record for each issue number referenced in the commit message:
 
