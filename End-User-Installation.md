@@ -26,24 +26,23 @@ You will be using the Pulp Installer to complete the installation, so please rev
           secret_key: secret
           content_origin: "http://{{ ansible_fqdn }}"
           x_pulp_api_host: "{{ pulp_api_host }}"
-          x_pulp_api_port: "{{ pulp_api_port }}" 
+          x_pulp_api_port: "{{ pulp_api_port }}"
           x_pulp_api_user: "admin"
           x_pulp_api_password: "{{ pulp_default_admin_password }}"
           x_pulp_api_prefix: "pulp_ansible/galaxy/automation-hub/api"
+          galaxy_require_content_approval: "False"
         pulp_default_admin_password: password
         pulp_install_plugins:
           pulp-ansible: {}
           galaxy-ng: {}
-            # source_dir: "git+https://github.com/ansible/galaxy_ng.git#egg=galaxy-ng"
           pulp-container: {}
-        pulp_source_dir: "git+https://github.com/pulp/pulpcore.git@3.4.0#egg=pulpcore"
         pulp_api_workers: 4
       roles:
-        - pulp-database
-        - pulp-workers
-        - pulp-resource-manager
-        - pulp-webserver
-        - pulp-content
+        - pulp_database
+        - pulp_workers
+        - pulp_resource_manager
+        - pulp_webserver
+        - pulp_content
         - chouseknecht.ansible_galaxy_config
       environment:
         DJANGO_SETTINGS_MODULE: pulpcore.app.settings
@@ -99,11 +98,5 @@ To publish a collection to the server, you will first need a namespace. Create a
 With the new namespace created, you will be taken to a page showing the collections available in the namespace. To publish the first collection, click on the *Upload collection* button in the top-right corner of the page. Using the dialog, choose the collection archive file from the local file system.
 
 The collection archive will upload, and an import job will be started. You will be taken to the *My Imports* page where you can view the job output as it runs. During the import process the server analyzes the archive metadata, unpacks the archive, and analyzes the content.
-
-### Certify the collection
-After the import process completes, the new collection version must be certified before it's available for search and download. To mark it as certified, do the following:
-
-1. Access the *Certification Dashboard* by changing the the browser path to ``/ui/certification-dashboard``
-2. Click the *Certify* button to the right of the collection version.
 
 View the new collection by clicking on the *Collections* menu option. The *Collections* page now contains a clickable tile for the newly published collection.
