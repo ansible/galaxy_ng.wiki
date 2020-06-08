@@ -26,6 +26,26 @@ If you would like to develop using the UI simply do the following:
 
 #. Complete the rest of the steps in the next section. Once everything is running the UI can be accessed at http://localhost:8002
 
+------------------------------
+Access the UI in insights mode
+------------------------------
+
+If you want to be able to run the app in insights mode you need to add the following in your ``/etc/hosts`` file.
+
+.. code-block:: console
+
+   127.0.0.1 prod.foo.redhat.com
+   127.0.0.1 stage.foo.redhat.com
+   127.0.0.1 qa.foo.redhat.com
+   127.0.0.1 ci.foo.redhat.com
+
+To access the UI when running in insights mode:
+
+#. Connect to the Red Hat VPN
+
+#. Navigate to https://ci.foo.redhat.com:1337/beta/ansible/automation-hub
+
+#. You'll need a Red Hat username and password to authenticate with the dev Red Hat SSO server. Anyone on the Galaxy team should be able to provide you with one.
 
 Run the Build Steps
 -------------------
