@@ -78,6 +78,17 @@ The following provides an example Ansible playbook that automates publishing a c
         cmd: ANSIBLE_CONFIG=./ansible.cfg ansible-galaxy collection publish -v {{ galaxy_collection_path }
 ```
 
+The following is the contents of `ansible.cfg.j2`:
+
+```
+[galaxy]
+server_list = local_server
+
+[galaxy_server.local_server]
+url={{ galaxy_api_url }}
+token={{ galaxy_token }}
+```
+
 ### Authenticating with the Galaxy server
 
 In the above example, basic authentication is used to programmatically obtain an *API token*. This is useful in a CI or DEV environment, where a pre-existing token may not be known, or web browser access is not convenient.
