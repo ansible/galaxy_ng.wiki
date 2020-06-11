@@ -14,7 +14,7 @@ If you installed GalaxyNG using the end-user instructions, set the `galaxy_api_u
 Download a copy of the playbook by running the following:
 
 ```
-$ git clone https://gist.github.com/chouseknecht/7a7ee77d4182b7458fa537506d6cb29b example
+$ git clone git@gist.github.com:7a7ee77d4182b7458fa537506d6cb29b.git example
 $ cd example
 ```
 
