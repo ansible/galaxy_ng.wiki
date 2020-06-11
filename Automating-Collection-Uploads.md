@@ -13,7 +13,7 @@ The following provides an example Ansible playbook that automates publishing a c
 ---
 - hosts: all
   vars:
-    galaxy_api_url: http://localhost/api/galaxy/
+    galaxy_api_url: http://localhost:5001/api/automation-hub
     galaxy_username: admin
     galaxy_password: password
     galaxy_namespace:
