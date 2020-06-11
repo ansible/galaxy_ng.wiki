@@ -14,7 +14,7 @@ By default, the development environment is configured to run in *insights* mode,
 
 Enable the UI
 -------------
-If you would like to develop using the UI simply do the following:
+If you would like to develop using the UI, simply do the following:
 
 #. Clone https://github.com/ansible/ansible-hub-ui
 
