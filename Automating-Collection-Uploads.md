@@ -9,17 +9,22 @@ The following provides an example Ansible playbook that automates publishing a c
 
 ## Playbook
 
-**NOTE**
+If you installed GalaxyNG using the end-user instructions, set the `galaxy_api_url` value in the playbook below to `http://localhost/api/galaxy`
 
->If running the following playbook in a development environment, set the `galaxy_api_url` value to `http://localhost:5001/api/automation-hub`
+Download a copy of the playbook by running the following:
 
->You can download the example collection artifact, [by clicking this link](https://galaxy.ansible.com/download/newswangerd-collection_demo-1.0.10.tar.gz).
+```
+$ git clone https://gist.github.com/chouseknecht/7a7ee77d4182b7458fa537506d6cb29b example
+$ cd example
+```
+
+The playbook references an example collection artifact, download the example collection [by clicking here](https://galaxy.ansible.com/download/newswangerd-collection_demo-1.0.10.tar.gz).
 
 ```
 ---
 - hosts: all
   vars:
-    galaxy_api_url: http://localhost/api/galaxy
+    galaxy_api_url: http://localhost:5001/api/automation-hub
     galaxy_username: admin
     galaxy_password: password
     galaxy_namespace:
