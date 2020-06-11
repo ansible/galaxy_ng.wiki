@@ -69,24 +69,19 @@ The following provides an example Ansible playbook that automates publishing a c
         var: galaxy_namespace_response
 
     - name: create ansible.cfg
-      template:
-          src: ansible.cfg.j2
+      copy:
           dest: ansible.cfg
+          content: |
+            [galaxy]
+            server_list = local_server
+
+            [galaxy_server.local_server]
+            url={{ galaxy_api_url }}
+            token={{ galaxy_token }}
 
     - name: publish a collection with ansible-galaxy
       shell:
-        cmd: ANSIBLE_CONFIG=./ansible.cfg ansible-galaxy collection publish -v {{ galaxy_collection_path }
-```
-
-The following is the contents of `ansible.cfg.j2`:
-
-```
-[galaxy]
-server_list = local_server
-
-[galaxy_server.local_server]
-url={{ galaxy_api_url }}
-token={{ galaxy_token }}
+        cmd: ANSIBLE_CONFIG=./ansible.cfg ansible-galaxy collection publish -v {{ galaxy_collection_path }}
 ```
 
 ### Authenticating with the Galaxy server
