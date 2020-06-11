@@ -49,6 +49,8 @@ You will be using the Pulp Installer to complete the installation, so please rev
         DJANGO_SETTINGS_MODULE: pulpcore.app.settings
 
     - hosts: all
+      vars:
+        pulp_default_admin_password: password
       roles:
         - chouseknecht.ansible_galaxy_config
     ```
