@@ -9,17 +9,23 @@ The following provides an example Ansible playbook that automates publishing a c
 
 ## Playbook
 
+**NOTE**
+
+>If running the following playbook in a development environment, set the `galaxy_api_url` value to `http://localhost:5001/api/automation-hub`
+
+>You can download the example collection artifact, [by clicking this link](https://galaxy.ansible.com/download/newswangerd-collection_demo-1.0.10.tar.gz).
+
 ```
 ---
 - hosts: all
   vars:
-    galaxy_api_url: http://localhost:5001/api/automation-hub
+    galaxy_api_url: http://localhost/api/galaxy
     galaxy_username: admin
     galaxy_password: password
     galaxy_namespace:
       name: "newswangerd"
       description: "Example collections"
-    galaxy_collection_path: newswangerd-collection_demo-1.0.39.tar.gz
+    galaxy_collection_path: newswangerd-collection_demo-1.0.10.tar.gz
   tasks:
     - name: Authenticate and get an API token
       uri:
