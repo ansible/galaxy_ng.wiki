@@ -106,3 +106,29 @@ With the new namespace created, you will be taken to a page showing the collecti
 The collection archive will upload, and an import job will be started. You will be taken to the *My Imports* page where you can view the job output as it runs. During the import process the server analyzes the archive metadata, unpacks the archive, and analyzes the content.
 
 View the new collection by clicking on the *Collections* menu option. The *Collections* page now contains a clickable tile for the newly published collection.
+
+### Publish an archive using the CLI
+With [Ansible](https://github.com/ansible/ansible) installed, you can publish a collection to the Galaxy server using the `ansible-galaxy` command. Below are the steps to follow:
+
+1. If you have not already done so, log into the Galaxy server using your web browser and create a namespace as described above.
+2. Click on the *API Token* menu, and click *Load Token* button. You will copy and paste the token value into an  `ansible.cfg` file in the next step.
+3. In the same directory as the collection archive file, create an `ansible.cfg` file that contains the following, setting the correct server name or IP address in the *url* value, and setting the *token* value to the token displayed in step 2 above:
+
+   ```
+   [galaxy]
+   server_list = local_server
+
+   [galaxy_server.local_server]
+   url=http://localhost/api/galaxy/
+   token=your-token-here
+   ```
+4. In the directory containing your collection archive and `ansible.cfg` file, run the publish command. The following shows an example:
+
+   ```
+   $ ansible-galaxy collection publish newswangerd-collection_demo-1.0.10.tar.gz
+   
+   Publishing collection artifact 'newswangerd-collection_demo-1.0.10.tar.gz' to local_server http://localhost/api/galaxy/
+   Collection has been published to the Galaxy server local_server http://localhost/api/galaxy/
+   Waiting until Galaxy import task http://localhost/api/galaxy/v3/imports/collections/b8155faf-e6af-4873-9cf0-ce4c8b30e166/ has completed
+   Collection has been successfully published and imported to the Galaxy server local_server http://localhost/api/galaxy/
+   ```
