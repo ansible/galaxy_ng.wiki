@@ -17,11 +17,11 @@ You will be using the Pulp Installer to complete the installation, so please rev
 
 3. Create a playbook called `install.yml` that contains the following:
 
-    * **Warning**: please change the value assigned to `pulp_default_admin_password` in the subsequent example. This value is the initial password for the Pulp admin.
-
+    * **Warning**: please change the value of `pulp_default_admin_password` (initial password for the Pulp admin user). Note the example playbook below requires setting the value in each play, so there are 2 spots where it will need to be changed.
     ```
     - hosts: all
       vars:
+        pulp_default_admin_password: password
         pulp_settings:
           secret_key: secret
           content_origin: "http://{{ ansible_fqdn }}"
@@ -32,7 +32,6 @@ You will be using the Pulp Installer to complete the installation, so please rev
           x_pulp_api_prefix: "pulp_ansible/galaxy/automation-hub/api"
           galaxy_require_content_approval: "False"
           pulp_token_auth_disabled: "True"
-        pulp_default_admin_password: password
         pulp_install_plugins:
           pulp-ansible: {}
           galaxy-ng: {}
