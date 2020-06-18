@@ -40,6 +40,7 @@ You will be using the Pulp Installer to complete the installation, so please rev
         pulp_api_workers: 4
       roles:
         - pulp_database
+        - pulp_redis
         - pulp_workers
         - pulp_resource_manager
         - pulp_webserver
