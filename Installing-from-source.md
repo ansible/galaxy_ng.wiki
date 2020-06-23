@@ -64,6 +64,8 @@ After you have installed the [Pulplift requirements](https://github.com/pulp/pul
  
    Within the vagrant box, install the local copy of `galaxy-importer`:
    
+   ```
    $ source /usr/local/lib/pulp/bin/activate
    $ cd /home/vagrant/devel/galaxy-importer
    $ pip install -e .
+   ```
