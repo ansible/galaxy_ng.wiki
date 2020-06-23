@@ -2,13 +2,13 @@ You can use [Pulplift](https://github.com/pulp/pulplfit) to install, develop and
 
 After you have installed the [Pulplift requirements](https://github.com/pulp/pulplift#requirements), here are the basic steps to follow:
 
-1. If you haven't already done so, clone the pulplift project:
+1. If you haven't already done so, clone the `pulplift` project:
 
    ```
    $ git clone git@github.com:pulp/pulplift.git
    ```
 
-2. In the same directory as the pulplift clone, clone pulpcore and dependent plugins, including the galaxy_ng and galaxy-importer projects:
+2. In the same directory as the `pulplift` clone, clone `pulpcore` and dependent plugins, including the `galaxy_ng` and `galaxy-importer` projects:
 
    ```
    $ git clone git@github.com:pulp/pulp_ansible.git
@@ -42,7 +42,7 @@ After you have installed the [Pulplift requirements](https://github.com/pulp/pul
    $ ansible-galaxy install chouseknecht.ansible_galaxy_config
    ```
 
-5. Start the vagrant VM using one of the available source boxes. For example:
+5. Start the vagrant VM using one of the [available source boxes](https://github.com/pulp/pulplift#available-boxes). For example:
 
    ```
    vagrant up pulp3-source-centos7
