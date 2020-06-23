@@ -59,7 +59,7 @@ After you have installed the [Pulplift requirements](https://github.com/pulp/pul
 8. Start the vagrant VM using one of the [available source boxes](https://github.com/pulp/pulplift#available-boxes). For example:
 
    ```
-   vagrant up pulp3-source-centos7
+   $ vagrant up pulp3-source-centos7
    ```
 
 9. Run the `galay-config.yml` playbook to configure the galaxy server:
