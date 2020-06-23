@@ -1,6 +1,6 @@
 You can use [Pulplift](https://github.com/pulp/pulplfit) to install, develop and test Pulp plugins, including [GalaxyNG](https://github.com/ansible/galaxy_ng) and [galaxy-importer](https://github.com/ansible/galaxy-importer).
 
-After you have installed the [Pulplift requirements](https://github.com/pulp/pulplift#requirements), here are the basic steps to follow:
+After installing the [Pulplift requirements](https://github.com/pulp/pulplift#requirements), here are the basic steps to follow:
 
 1. If you haven't already done so, clone the `pulplift` project:
 
