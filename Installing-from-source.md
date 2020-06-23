@@ -1,0 +1,69 @@
+You can use [Pulplift](https://github.com/pulp/pulplfit) to install, develop and test Pulp plugins, including [GalaxyNG](https://github.com/ansible/galaxy_ng) and [galaxy-importer](https://github.com/ansible/galaxy-importer).
+
+After you have installed the [Pulplift requirements](https://github.com/pulp/pulplift#requirements), here are the basic steps to follow:
+
+1. If you haven't already done so, clone the pulplift project:
+
+   ```
+   $ git clone git@github.com:pulp/pulplift.git
+   ```
+
+2. In the same directory as the pulplift clone, clone pulpcore and dependent plugins, including the galaxy_ng and galaxy-importer projects:
+
+   ```
+   $ git clone git@github.com:pulp/pulp_ansible.git
+   $ git clone git@github.com:pulp/pulp_container.git
+   $ git clone git@github.com:pulp/pulp/pulpcore.git
+   $ git clone git@github.com:ansible/galaxy_ng.git
+   $ git clone git@github.com:ansible/galaxy-importer.git
+   ```
+
+3. Clone the gist containing Ansible playbooks and variable files needed for installation into an `example` directory:
+
+   ```
+   git clone git@gist.github.com:629ba52d68301cc9798227b87704df84.git example
+   ```
+   
+3. Set your working directory to the `pulplift` directory:
+
+   ```
+   $ cd pulplift
+   ```
+
+4. Copy the installation playbooks and variable files from the `example` directory into the `pulplift` directory:
+
+   ```
+   $ cp ../example/* . 
+   ```
+
+5. Install the Ansible configuration role:
+
+   ```
+   $ ansible-galaxy install chouseknecht.ansible_galaxy_config
+   ```
+
+5. Start the vagrant VM using one of the available source boxes. For example:
+
+   ```
+   vagrant up pulp3-source-centos7
+   ```
+
+6. Run the `galay-config.yml` playbook to configure the galaxy server:
+  
+   ```
+   $ ansible-playbook galaxy-config.yml --extra-vars "@local.dev-config.yml" -l pulp3-source-centos7
+   ```
+
+7. Switch to the source version of `galaxy-importer` by doing the following:
+
+   SSH into the vagrant box: 
+
+   ```
+   $ vagrant ssh pulp3-source-centos7
+   ```
+ 
+   Within the vagrant box, install the local copy of `galaxy-importer`:
+   
+   $ source /usr/local/lib/pulp/bin/activate
+   $ cd /home/vagrant/devel/galaxy-importer
+   $ pip install -e .
