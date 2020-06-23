@@ -9,7 +9,7 @@ The following provides an example Ansible playbook that automates publishing a c
 
 ## Playbook
 
-If you installed GalaxyNG using the end-user instructions, set the `galaxy_api_url` value in the playbook below to `http://localhost/api/galaxy`
+If you installed GalaxyNG using the end-user instructions, set the `galaxy_api_url` value in the playbook below to `http://localhost/api/galaxy/`
 
 Download a copy of the playbook by running the following:
 
@@ -24,7 +24,7 @@ The playbook references an example collection artifact, download the example col
 ---
 - hosts: all
   vars:
-    galaxy_api_url: http://localhost:5001/api/automation-hub
+    galaxy_api_url: http://localhost:5001/api/automation-hub/
     galaxy_username: admin
     galaxy_password: password
     galaxy_namespace:
