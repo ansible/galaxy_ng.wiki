@@ -1,4 +1,4 @@
-The following provides instructions for installing Galaxy NG on a virtual machine, with an example playbook that installs Pulp and Galaxy NG from PyPi packages. If you wish to install and test from source code, see [Installing from source](https://github.com/ansible/galaxy_ng/wiki/Installing-from-source).
+The following provides instructions for installing GalaxyNG on a virtual machine, with an example playbook that installs Pulp and Galaxy NG from PyPi packages. If you wish to install and test from source code, see [Installing from source](https://github.com/ansible/galaxy_ng/wiki/Installing-from-source).
 
 Future iterations will include support for installing from RPMs and installing to Kubernetes and OpenShift. 
 
