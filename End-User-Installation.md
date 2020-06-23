@@ -13,64 +13,39 @@ You will be using the Pulp Installer to complete the installation, so please rev
     git clone https://github.com/pulp/pulp_installer.git
     ```
 
-2. Set your working directory to the `pulp_installer` directory.
+2. Clone the gist containing Ansible playbooks and variable files needed to complete the install into a directory called `example`:
 
-3. Create a playbook called `install.yml` that contains the following:
+   ```
+   git clone git@gist.github.com:629ba52d68301cc9798227b87704df84.git example
+   ```
 
-    * **Warning**: please change the value of `pulp_default_admin_password` (initial password for the Pulp admin user). Note the example playbook below requires setting the value in each play, so there are 2 spots where it will need to be changed.
+3. Set your working directory to the `pulp_installer` directory.
+
+4. Copy the playbooks and variable files from the `example` directory into `pulp_installer` directory:
+
+   ```
+   cp ../example/* .
+   ```
+
+5. Within the variable file `enduser-install-vars.yml` change the value of `pulp_default_admin_password` (initial password for the Pulp admin user).
+
+
+6. Install Ansible role dependencies by running the following commands to download roles from [Community Galaxy](https://galaxy.ansible.com):
+
     ```
-    - hosts: all
-      vars:
-        pulp_default_admin_password: password
-        pulp_settings:
-          secret_key: secret
-          content_origin: "http://{{ ansible_fqdn }}"
-          x_pulp_api_host: "{{ pulp_api_host }}"
-          x_pulp_api_port: "{{ pulp_api_port }}"
-          x_pulp_api_user: "admin"
-          x_pulp_api_password: "{{ pulp_default_admin_password }}"
-          x_pulp_api_prefix: "pulp_ansible/galaxy/automation-hub/api"
-          galaxy_require_content_approval: "False"
-          pulp_token_auth_disabled: "True"
-        pulp_install_plugins:
-          pulp-ansible: {}
-          galaxy-ng: {}
-          pulp-container:
-            version: 2.0.0b2
-        pulp_api_workers: 4
-      roles:
-        - pulp_database
-        - pulp_redis
-        - pulp_workers
-        - pulp_resource_manager
-        - pulp_webserver
-        - pulp_content
-      environment:
-        DJANGO_SETTINGS_MODULE: pulpcore.app.settings
-
-    - hosts: all
-      vars:
-        pulp_default_admin_password: password
-      roles:
-        - chouseknecht.ansible_galaxy_config
-    ```
-
-4. Install Ansible role dependencies by running the following commands to download roles from [Community Galaxy](https://galaxy.ansible.com):
-
-    ``` 
     $ ansible-galaxy install -r requirements.yml
     ```
-    
+
     ```
-    $ ansible-galaxy install chouseknecht.ansible_galaxy_config 
+    $ ansible-galaxy install chouseknecht.ansible_galaxy_config
     ```
 
-5. Run the `install.yml` playbook
+5. Run the `enduser-install.yml` playbook
 
-   The following provides an example of how to start playbook execution. It assumes an inventory file called `hosts` exists in the current directory and contains the target host(s) where Galaxy server is to be installed: 
+   The following provides an example of how to start playbook execution. It assumes an inventory file called `hosts` exists in the current directory and contains the target host(s) where Galaxy server is to be installed:
 
-    ``` 
-    $ ansible-playbook install.yml -i hosts
+    ```
+    $ ansible-playbook enduser-install.yml -i hosts --extra-vars "@enduser-install-vars.yml"
     ``` 
 
    For more information about inventory files, view [Intro to Ansible Inventory](https://docs.ansible.com/ansible/latest/user_guide/intro_inventory.html)
