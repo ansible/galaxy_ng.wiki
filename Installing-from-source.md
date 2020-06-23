@@ -30,31 +30,45 @@ After you have installed the [Pulplift requirements](https://github.com/pulp/pul
    $ cd pulplift
    ```
 
-4. Copy the installation playbooks and variable files from the `example` directory into the `pulplift` directory:
+4. Update the submodules:
+   
+   ```
+   $ git submodule update --init
+   ```
+
+5. Make sure you're running the latest `pulp_installer` code:
+
+   ```
+   $ cd pulp_installer
+   $ git checkout master
+   $ git pull --rebase
+   ```
+
+6. Copy the installation playbooks and variable files from the `example` directory into the `pulplift` directory:
 
    ```
    $ cp ../example/* . 
    ```
 
-5. Install the Ansible configuration role:
+7. Install the Ansible configuration role:
 
    ```
    $ ansible-galaxy install chouseknecht.ansible_galaxy_config
    ```
 
-5. Start the vagrant VM using one of the [available source boxes](https://github.com/pulp/pulplift#available-boxes). For example:
+8. Start the vagrant VM using one of the [available source boxes](https://github.com/pulp/pulplift#available-boxes). For example:
 
    ```
    vagrant up pulp3-source-centos7
    ```
 
-6. Run the `galay-config.yml` playbook to configure the galaxy server:
+9. Run the `galay-config.yml` playbook to configure the galaxy server:
   
    ```
    $ ansible-playbook galaxy-config.yml --extra-vars "@local.dev-config.yml" -l pulp3-source-centos7
    ```
 
-7. Switch to the source version of `galaxy-importer` by doing the following:
+10. Switch to the source version of `galaxy-importer` by doing the following:
 
    SSH into the vagrant box: 
 
