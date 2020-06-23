@@ -70,16 +70,12 @@ After you have installed the [Pulplift requirements](https://github.com/pulp/pul
 
 10. Switch to the source version of `galaxy-importer` by doing the following:
 
-   SSH into the vagrant box: 
-
-   ```
-   $ vagrant ssh pulp3-source-centos7
-   ```
- 
-   Within the vagrant box, install the local copy of `galaxy-importer`:
-   
-   ```
-   $ source /usr/local/lib/pulp/bin/activate
-   $ cd /home/vagrant/devel/galaxy-importer
-   $ pip install -e .
-   ```
+    ```
+    ## SSH into the vagrant box: 
+    $ vagrant ssh pulp3-source-centos7
+    
+    ### Within the vagrant box, install the local copy of `galaxy-importer`:
+    $ source /usr/local/lib/pulp/bin/activate
+    $ cd /home/vagrant/devel/galaxy-importer
+    $ pip install -e .
+    ```
