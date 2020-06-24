@@ -64,15 +64,15 @@ After installing the [Pulplift requirements](https://github.com/pulp/pulplift#re
 
 10. Start the vagrant VM using one of the [available source boxes](https://github.com/pulp/pulplift#available-boxes). For example:
 
-   ```
-   $ vagrant up pulp3-source-fedora31
-   ```
+    ```
+    $ vagrant up pulp3-source-fedora31
+    ```
 
 11. Run the `galay-config.yml` playbook to configure the galaxy server:
   
-   ```
-   $ ansible-playbook galaxy-config.yml --extra-vars "@local.dev-config.yml" -l pulp3-source-fedora31
-   ```
+    ```
+    $ ansible-playbook galaxy-config.yml --extra-vars "@local.dev-config.yml" -l pulp3-source-fedora31
+    ```
 
 12. Switch to the source version of `galaxy-importer` by doing the following:
 
