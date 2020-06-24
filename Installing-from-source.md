@@ -89,3 +89,7 @@ to any UI code would need to have these same steps applied.
     $ cd /home/vagrant/devel/galaxy-importer
     $ pip install -e .
     ```
+
+### Accessing GalaxNG
+
+Access the UI in a web browser at `http://localhost:8080`. The API can be accessed at `http://localhost:8080/api/galaxy/`. To login, the username is *admin* and the password is *password*.
