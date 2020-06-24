@@ -1,9 +1,11 @@
 You can use [Pulplift](https://github.com/pulp/pulplfit) to install, develop and test Pulp plugins, including [GalaxyNG](https://github.com/ansible/galaxy_ng) and [galaxy-importer](https://github.com/ansible/galaxy-importer).
 
-After installing the [Pulplift requirements](https://github.com/pulp/pulplift#requirements), here are the basic steps to follow:
+Start by installing the [Pulplift requirements](https://github.com/pulp/pulplift#requirements):
 
 #### Note
 When using Virtualbox, install the `virtualbox-sshfs` plugin for file sharing. Pulplift assumes you have it installed, but the Pulplift docs list it as *recommended*.
+
+Here are the basic steps to provision and run a virtualbox:
 
 1. If you haven't already done so, clone the `pulplift` project:
 
@@ -74,6 +76,8 @@ to any UI code would need to have these same steps applied.
     ```
     $ vagrant up pulp3-source-fedora31
     ```
+    #### Note
+    When using Centos 8+, there's currently a bug in `vagrant-sshfs` that causes the `fuse-sshfs` package to not install in the guest. Until that gets fixed, best to use Fedora 31+ to test an Enterprise Linux distro.
 
 11. Run the `galay-config.yml` playbook to configure the galaxy server:
   
