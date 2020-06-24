@@ -18,7 +18,7 @@ After installing the [Pulplift requirements](https://github.com/pulp/pulplift#re
    $ git clone git@github.com:ansible/galaxy-importer.git
    ```
 
-3. If you want to install the Galaxy UI from source, clone the UI project:
+3. If you want the Galaxy UI installed, clone the UI project:
 
    ```
    $ git clone git@github.com:ansible/ansible-hub-ui.git
@@ -42,18 +42,18 @@ After installing the [Pulplift requirements](https://github.com/pulp/pulplift#re
    $ git submodule update --init
    ```
 
-7. Make sure you're running the latest `pulp_installer` code:
+7. Copy the installation playbooks and variable files from the `example` directory into the `pulplift` directory:
+
+   ```
+   $ cp ../example/* . 
+   ```
+
+8. Make sure you're running the latest `pulp_installer` code:
 
    ```
    $ cd pulp_installer
    $ git checkout master
    $ git pull --rebase
-   ```
-
-8. Copy the installation playbooks and variable files from the `example` directory into the `pulplift` directory:
-
-   ```
-   $ cp ../example/* . 
    ```
 
 9. Install the Ansible configuration role:
@@ -65,13 +65,13 @@ After installing the [Pulplift requirements](https://github.com/pulp/pulplift#re
 10. Start the vagrant VM using one of the [available source boxes](https://github.com/pulp/pulplift#available-boxes). For example:
 
    ```
-   $ vagrant up pulp3-source-centos7
+   $ vagrant up pulp3-source-fedora31
    ```
 
 11. Run the `galay-config.yml` playbook to configure the galaxy server:
   
    ```
-   $ ansible-playbook galaxy-config.yml --extra-vars "@local.dev-config.yml" -l pulp3-source-centos7
+   $ ansible-playbook galaxy-config.yml --extra-vars "@local.dev-config.yml" -l pulp3-source-fedora31
    ```
 
 12. Switch to the source version of `galaxy-importer` by doing the following:
