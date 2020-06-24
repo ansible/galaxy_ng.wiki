@@ -2,6 +2,9 @@ You can use [Pulplift](https://github.com/pulp/pulplfit) to install, develop and
 
 After installing the [Pulplift requirements](https://github.com/pulp/pulplift#requirements), here are the basic steps to follow:
 
+#### Note
+When using Virtualbox, install the `virtualbox-sshfs` plugin for file sharing. Pulplift assumes you have it installed, but the Pulplift docs list it as *recommended*.
+
 1. If you haven't already done so, clone the `pulplift` project:
 
    ```
