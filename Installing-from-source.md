@@ -23,6 +23,9 @@ After installing the [Pulplift requirements](https://github.com/pulp/pulplift#re
    ```
    $ git clone git@github.com:ansible/ansible-hub-ui.git
    ```
+    
+   **NOTE** Adding the `ansible-hub-ui` provides access to running the UI, but not realtime development capabilities. The vagrant box provisioning process builds the UI and copies the resulting files into the a static directory where they can be served by Nginx. Changes
+to any UI code would need to have these same steps applied. 
 
 4. Clone the gist containing Ansible playbooks and variable files needed for installation into an `example` directory:
 
