@@ -79,6 +79,8 @@ to any UI code would need to have these same steps applied.
     #### Note
     When using Centos 8+, there's currently a bug in `vagrant-sshfs` that causes the `fuse-sshfs` package to not install in the guest. Until that gets fixed, best to use Fedora 31+ to test an Enterprise Linux distro.
 
+    If using Centos 7 box a clone of the `ansible-hub-ui` project, the UI will not build without first upgrading the version of Node. This might be accomplished by adding an inline script to the config section of the `Vagrantfile`. 
+
 11. Run the `galay-config.yml` playbook to configure the galaxy server:
   
     ```
@@ -89,7 +91,7 @@ to any UI code would need to have these same steps applied.
 
     ```
     ## SSH into the vagrant box: 
-    $ vagrant ssh pulp3-source-centos7
+    $ vagrant ssh pulp3-source-fedora31
     
     ## Within the vagrant box, install the local copy of `galaxy-importer`:
     $ source /usr/local/lib/pulp/bin/activate
