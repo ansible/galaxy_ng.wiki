@@ -123,6 +123,7 @@ to any UI code would need to have these same steps applied.
     RUN_FLAKE8 = True
     RUN_ANSIBLE_TEST = True
     INFRA_LOCAL_IMAGE = True
+    INFRA_LOCAL_DOCKER = False
     INFRA_OSD = False
     ```
 
