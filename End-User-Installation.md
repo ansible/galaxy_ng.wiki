@@ -60,12 +60,12 @@ In the login dialog, use "admin" as the username, and the password supplied in y
 
 Once logged in, you will be taken to the Collections page, and presented with an empty list. Since the server was just installed, and the database is empty, there are no collections to display.
 
----
-**NOTE**
+----
+NOTE
 
 If you need an example collection, we suggest downloading [this demo collection from Community Galaxy](https://galaxy.ansible.com/newswangerd/collection_demo). Click the *Download tarball* link, and save it to your local file system. As you follow the steps in the *Create a namespace* section below, use *newswangerd* for the namespace name.
 
----
+----
 
 ### Create a namespace
 To publish a collection to the server, you will first need a namespace. Create a new namespace using the following steps:
@@ -108,3 +108,53 @@ With [Ansible](https://github.com/ansible/ansible) installed, you can publish a 
    Waiting until Galaxy import task http://localhost/api/galaxy/v3/imports/collections/b8155faf-e6af-4873-9cf0-ce4c8b30e166/ has completed
    Collection has been successfully published and imported to the Galaxy server local_server http://localhost/api/galaxy/
    ```
+
+### Working with the importer
+
+The collection import process uses the [galaxy-importer](https://github.com/ansible/galaxy-importer) project. During the install process a packaged version from PyPi will be installed.
+
+To see which version is installed, run the following on the host:
+
+```
+$ source /usr/local/lib/pulp/bin/activate
+$ pip list | grep galaxy-importer
+```
+
+#### Running from source
+
+If you wish to run a version of the importer from source, clone the project on the host:
+
+```
+$ git clone git@github.com:ansible/galaxy-importer.git
+```
+
+As the root user, run the following:
+
+```
+# source /usr/local/lib/pulp/bin/activate
+# pip install --upgrade -e <path to your clone>
+```
+
+After running the above install,
+
+#### Configuring
+
+As the root user, create the directory `/etc/galaxy-importer`, and within this directory create the file `galaxy-importer.cfg`. The following is a sample configuration file:
+
+```
+[galaxy-importer]
+LOG_LEVEL_MAIN = INFO
+RUN_FLAKE8 = False
+RUN_ANSIBLE_TEST = False
+INFRA_OSD = False
+```
+
+If you wish to run `ansible-test` during collection import, set `RUN_ANSIBLE_TEST = True`. You can control how `ansible-test` is executed by setting the following options:
+
+* INFRA_LOCAL_IMAGE - Set to `True`, if `ansible-test` should be executed in a container image. Requires having either Docker or Podman installed. Defaults to `False`.
+* INFRA_LOCAL_DOCKER - Set to `True`, if the Docker container runtime should be used; otherwise, Podman will be used. Defaults to `False`.
+
+
+
+
+
