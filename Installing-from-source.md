@@ -89,7 +89,7 @@ to any UI code would need to have these same steps applied.
     $ ansible-playbook galaxy-config.yml --extra-vars "@local.dev-config.yml" -l pulp3-source-fedora31
     ```
 
-12. Switch to the source version of `galaxy-importer` by doing the following:
+12. Optional - Switch to the source version of `galaxy-importer` by doing the following:
 
     ```
     ## SSH into the vagrant box: 
@@ -100,6 +100,31 @@ to any UI code would need to have these same steps applied.
     $ cd /home/vagrant/devel/galaxy-importer
     $ pip install --upgrade -e .
     $ prestart
+    ```
+
+13. Optional - Enable running `ansible-test` during Collection import:
+
+    ```
+    # SSH into the vagrant guest:
+    $ vagrant ssh pulp-source-fedora31
+
+    # Install podman-docker
+    $ sudo yum install podman-docker
+
+    # Configure galaxy-importer
+    $ sudo mkdir /etc/galaxy-importer
+    ```
+
+    Copy the following to `/etc/galaxy-importer/galaxy-importer.cfg`
+
+    ```
+    [galaxy-importer]
+    LOG_LEVEL_MAIN = INFO
+    RUN_FLAKE8 = True
+    RUN_ANSIBLE_TEST = True
+    INFRA_LOCAL_IMAGE = True
+    INFRA_OSD = False
+    INFRA_PULP = False
     ```
 
 ### Accessing GalaxNG
