@@ -124,7 +124,6 @@ to any UI code would need to have these same steps applied.
     RUN_ANSIBLE_TEST = True
     INFRA_LOCAL_IMAGE = True
     INFRA_OSD = False
-    INFRA_PULP = False
     ```
 
 ### Accessing GalaxNG
