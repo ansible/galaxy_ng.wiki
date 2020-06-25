@@ -95,10 +95,11 @@ to any UI code would need to have these same steps applied.
     ## SSH into the vagrant box: 
     $ vagrant ssh pulp3-source-fedora31
     
-    ## Within the vagrant box, install the local copy of `galaxy-importer`:
+    ## Within the vagrant box, install the local copy of `galaxy-importer` and restart Pulp:
     $ source /usr/local/lib/pulp/bin/activate
     $ cd /home/vagrant/devel/galaxy-importer
-    $ pip install -e .
+    $ pip install --upgrade -e .
+    $ prestart
     ```
 
 ### Accessing GalaxNG
