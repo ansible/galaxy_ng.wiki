@@ -18,7 +18,7 @@ Here are the basic steps to provision and run a virtualbox:
    ```
    $ git clone git@github.com:pulp/pulp_ansible.git
    $ git clone git@github.com:pulp/pulp_container.git
-   $ git clone git@github.com:pulp/pulp/pulpcore.git
+   $ git clone git@github.com:pulp/pulpcore.git
    $ git clone git@github.com:ansible/galaxy_ng.git
    $ git clone git@github.com:ansible/galaxy-importer.git
    ```
