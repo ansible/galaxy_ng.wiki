@@ -131,20 +131,23 @@ $ pip list | grep galaxy-importer
 
 To run the latest code, or to test a pull request or an experimental branch, it might be desirable to use the source project directly.
 
-On the Galaxy server host, clone the project:
+On the Galaxy server host, clone the project. Make sure to put it in a directory that the `pulp` user can access, and set the ownership to  `pulp:users`. For example, as the root user:
 
 ```
-$ git clone git@github.com:ansible/galaxy-importer.git
+# cd /usr/local/lib/pulp
+# git clone git@github.com:ansible/galaxy-importer.git
+# chown -R pulp:users galaxy-importer
 ```
 
 As the root user, run the following to install the source copy and replace the packaged version:
 
 ```
 # source /usr/local/lib/pulp/bin/activate
-# pip install --upgrade -e <path to your clone>
+# cd /usr/local/lib/pulp/galaxy-importer
+# pip install --upgrade -e .
 ```
 
-As the root user, restart the Pulp services:
+Restart the Pulp services:
 
 ```
 # systemctl restart pulp*
