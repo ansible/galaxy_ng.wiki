@@ -162,7 +162,7 @@ RUN_ANSIBLE_TEST = False
 INFRA_OSD = False
 ```
 
-If you wish to run `ansible-test` during collection import, set `RUN_ANSIBLE_TEST = True`. You can control how `ansible-test` is executed by setting the following options:
+If you wish to run `ansible-test` during collection import, set `RUN_ANSIBLE_TEST = True`. By default `ansible-test` will be executed directly, which requires having [Ansible](https://github.com/ansible/ansible) installed. It's also possible to run `ansible-test` sandboxed in a container image using the following options:
 
 * INFRA_LOCAL_IMAGE - Set to `True`, if `ansible-test` should be executed in a container image. Requires having either Docker or Podman installed. Defaults to `False`.
 * INFRA_LOCAL_DOCKER - Set to `True`, if the Docker container runtime should be used; otherwise, Podman will be used. Defaults to `False`.
