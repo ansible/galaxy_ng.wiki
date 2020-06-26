@@ -111,9 +111,9 @@ With [Ansible](https://github.com/ansible/ansible) installed, you can publish a 
 
 ### Working with the importer
 
-The collection import process uses the [galaxy-importer](https://github.com/ansible/galaxy-importer) project. During the install process a packaged version from PyPi will be installed.
+The process that imports collections into Galaxy is the [galaxy-importer](https://github.com/ansible/galaxy-importer). During installation a packaged version of *galaxy-importer* is installed from PyPi.
 
-To see which version is installed, run the following on the host:
+On the Galaxy server host, run the following to see which is installed:
 
 ```
 $ source /usr/local/lib/pulp/bin/activate
@@ -122,22 +122,28 @@ $ pip list | grep galaxy-importer
 
 #### Running from source
 
-If you wish to run a version of the importer from source, clone the project on the host:
+To run the latest code, or to test a pull request or an experimental branch, it might be desirable to use the source project directly.
+
+On the Galaxy server host, clone the project:
 
 ```
 $ git clone git@github.com:ansible/galaxy-importer.git
 ```
 
-As the root user, run the following:
+As the root user, run the following to install the source copy and replace the packaged version:
 
 ```
 # source /usr/local/lib/pulp/bin/activate
 # pip install --upgrade -e <path to your clone>
 ```
 
-After running the above install,
+As the root user, restart the Pulp services:
 
-#### Configuring
+```
+# systemctl restart pulp*
+```
+
+#### Configuring and running ansible-test
 
 As the root user, create the directory `/etc/galaxy-importer`, and within this directory create the file `galaxy-importer.cfg`. The following is a sample configuration file:
 
@@ -153,6 +159,8 @@ If you wish to run `ansible-test` during collection import, set `RUN_ANSIBLE_TES
 
 * INFRA_LOCAL_IMAGE - Set to `True`, if `ansible-test` should be executed in a container image. Requires having either Docker or Podman installed. Defaults to `False`.
 * INFRA_LOCAL_DOCKER - Set to `True`, if the Docker container runtime should be used; otherwise, Podman will be used. Defaults to `False`.
+
+Changing the configuration does not require restarting Pulp services. Each time the importer runs, it reads the configuration and responds accordingly.
 
 
 
