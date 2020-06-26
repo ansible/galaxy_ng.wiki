@@ -2,10 +2,17 @@ The following provides instructions for installing GalaxyNG on a virtual machine
 
 Future iterations will include support for installing from RPMs and installing to Kubernetes and OpenShift. 
 
+## Contents
+- [Requirements](#Requirements)
+- [Installation Steps](#Installation-steps)
+- [Logging in](#Logging-in)
+- [Uploading a collection](#Uploading-a-collection)
+- [Working with the importer](#Working-with-the-importer)
+
 ## Requirements
 You will be using the Pulp Installer to complete the installation, so please review the requirements at [the Pulp Installer project](https://github.com/pulp/pulp_installer#system-requirements).
 
-## Installation Steps
+## Installation steps
 
 1. Clone the Pulp Installer project:
 
@@ -109,7 +116,7 @@ With [Ansible](https://github.com/ansible/ansible) installed, you can publish a 
    Collection has been successfully published and imported to the Galaxy server local_server http://localhost/api/galaxy/
    ```
 
-### Working with the importer
+## Working with the importer
 
 The process that imports collections into Galaxy is the [galaxy-importer](https://github.com/ansible/galaxy-importer). During installation a packaged version of *galaxy-importer* is installed from PyPi.
 
