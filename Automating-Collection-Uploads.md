@@ -11,7 +11,7 @@ The following provides an example Ansible playbook that automates publishing a c
 
 If you installed GalaxyNG using the end-user instructions, set the `galaxy_api_url` value in the playbook below to `http://localhost/api/galaxy/`
 
-Download a copy of the playbook by running the following:
+Download a copy of the playbook `upload-collection.yml` by running the following:
 
 ```
 $ git clone git@gist.github.com:629ba52d68301cc9798227b87704df84.git example
