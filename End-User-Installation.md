@@ -23,7 +23,7 @@ You will be using the Pulp Installer to complete the installation, so please rev
 2. Clone the gist containing Ansible playbooks and variable files needed to complete the install into a directory called `example`:
 
    ```
-   git clone git@gist.github.com:629ba52d68301cc9798227b87704df84.git example
+   git clone https://gist.github.com/629ba52d68301cc9798227b87704df84.git example
    ```
 
 3. Set your working directory to the `pulp_installer` directory.
