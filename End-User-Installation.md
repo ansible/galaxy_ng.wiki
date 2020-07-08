@@ -135,7 +135,7 @@ On the Galaxy server host, clone the project. Make sure to put it in a directory
 
 ```
 # cd /usr/local/lib/pulp
-# git clone git@github.com:ansible/galaxy-importer.git
+# git clone https://github.com/ansible/galaxy-importer.git
 # chown -R pulp:users galaxy-importer
 ```
 
