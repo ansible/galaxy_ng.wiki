@@ -167,8 +167,7 @@ INFRA_OSD = False
 
 If you wish to run `ansible-test` during collection import, set `RUN_ANSIBLE_TEST = True`. By default `ansible-test` will be executed directly, which requires having [Ansible](https://github.com/ansible/ansible) installed. It's also possible to run `ansible-test` sandboxed in a container image using the following options:
 
-* ANSIBLE_TEST_LOCAL_IMAGE - Set to `True`, if `ansible-test` should be executed in a container image. Requires having either Docker or Podman installed. Defaults to `False`.
-* LOCAL_IMAGE_DOCKER - Set to `True`, if the Docker container runtime should be used; otherwise, Podman will be used. Defaults to `False`.
+* ANSIBLE_TEST_LOCAL_IMAGE - Set to `True`, if `ansible-test` should be executed in a container image. Requires having Docker installed. Defaults to `False`.
 
 Changing the configuration does not require restarting Pulp services. Each time the importer runs, it reads the configuration and responds accordingly.
 
