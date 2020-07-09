@@ -176,7 +176,7 @@ Changing the configuration does not require restarting Pulp services. Each time 
 Using docker may require modifying the system firewall configuration to allow DNS queries between the daemon and running containers. For example, on a vanilla Centos 8 system:
 
 ```
-# Masquerading allows for docker ingress and egress
+# Masquerading allows for docker ingress and egress (the juicy bit)
 firewall-cmd --zone=public --add-masquerade --permanent
 
 # Specifically allow incoming traffic on port 80/443 (nothing new here)
