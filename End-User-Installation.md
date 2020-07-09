@@ -190,7 +190,7 @@ firewall-cmd --reload
 systemctl restart docker
 ```
 
-And since Pulp task system interacts with the docker daemon via the `docker` command, the `pulp` user needs to be added to the `docker` group. The following is an example from a Centos 8 system:
+And since the Pulp task system user the `docker` command to interact with the docker daemon, the `pulp` user needs to be added to the `docker` group. The following is an example taken from a Centos 8 system:
 
 ```
 # usermod -a -G docker pulp
