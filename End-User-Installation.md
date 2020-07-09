@@ -171,6 +171,31 @@ If you wish to run `ansible-test` during collection import, set `RUN_ANSIBLE_TES
 
 Changing the configuration does not require restarting Pulp services. Each time the importer runs, it reads the configuration and responds accordingly.
 
+#### Using docker to run ansible-test
+
+Using docker may require modifying the system firewall configuration to allow DNS queries between the daemon and running containers. For example, on a vanilla Centos 8 system:
+
+```
+# Masquerading allows for docker ingress and egress
+firewall-cmd --zone=public --add-masquerade --permanent
+
+# Specifically allow incoming traffic on port 80/443 (nothing new here)
+firewall-cmd --zone=public --add-port=80/tcp
+firewall-cmd --zone=public --add-port=443/tcp
+
+# Reload firewall to apply permanent rules
+firewall-cmd --reload
+
+# Restart the Docker daemon
+systemctl restart docker
+```
+
+And since Pulp task system interacts with the docker daemon via the `docker` command, the `pulp` user needs to be added to the `docker` group. The following is an example from a Centos 8 system:
+
+```
+# usermod -a -G docker pulp
+``` 
+
 
 
 
