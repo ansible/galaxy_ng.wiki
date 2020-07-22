@@ -118,6 +118,12 @@ Next, run the following steps to build your local development environment:
         >>> repo = AnsibleRepository.objects.create(name='automation-hub')
         >>> AnsibleDistribution.objects.create(name='automation-hub', base_path='automation-hub', repository=repo)
         <AnsibleDistribution: automation-hub>
+        >>> staging_repo = AnsibleRepository.objects.create(name='staging')
+        >>> AnsibleDistribution.objects.create(name='staging', base_path='staging', repository=staging_repo)
+        <AnsibleDistribution: staging>
+        >>> rejected_repo = AnsibleRepository.objects.create(name='rejected')
+        >>> AnsibleDistribution.objects.create(name='rejected', base_path='rejected', repository=rejected_repo)
+        <AnsibleDistribution: rejected>
         >>> # Press <CTRL+D> to exit.
 
 #. Start services
