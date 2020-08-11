@@ -106,13 +106,13 @@ With [Ansible](https://github.com/ansible/ansible) installed, you can publish a 
    server_list = local_server
 
    [galaxy_server.local_server]
-   url=http://localhost/api/galaxy/
+   url=https://localhost/api/galaxy/
    token=your-token-here
    ```
 4. In the directory containing your collection archive and `ansible.cfg` file, run the publish command. The following shows an example:
 
    ```
-   $ ansible-galaxy collection publish newswangerd-collection_demo-1.0.10.tar.gz
+   $ ansible-galaxy collection publish newswangerd-collection_demo-1.0.10.tar.gz --ignore-certs
    
    Publishing collection artifact 'newswangerd-collection_demo-1.0.10.tar.gz' to local_server http://localhost/api/galaxy/
    Collection has been published to the Galaxy server local_server http://localhost/api/galaxy/
