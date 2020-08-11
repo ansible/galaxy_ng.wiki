@@ -47,6 +47,10 @@ You will be using the Pulp Installer to complete the installation, so please rev
     $ ansible-galaxy install chouseknecht.ansible_galaxy_config
     ```
 
+    ```
+    $ ansible-galaxy collection install pulp.squeezer
+    ```
+
 5. Run the `enduser-install.yml` playbook
 
    The following provides an example of how to start playbook execution. It assumes an inventory file called `hosts` exists in the current directory and contains the target host(s) where Galaxy server is to be installed:
