@@ -14,10 +14,11 @@ You will be using the Pulp Installer to complete the installation, so please rev
 
 ## Installation steps
 
-1. Clone the Pulp Installer project:
+1. Install the Pulp Installer and Ansible Galaxy collections:
 
     ```
-    git clone https://github.com/pulp/pulp_installer.git
+    $ ansible-galaxy collection install pulp.pulp_installer:3.5.0
+    $ ansible-galaxy collection install ansible.galaxy_collection
     ```
 
 2. Clone the gist containing Ansible playbooks and variable files needed to complete the install into a directory called `example`:
@@ -26,29 +27,15 @@ You will be using the Pulp Installer to complete the installation, so please rev
    git clone https://gist.github.com/629ba52d68301cc9798227b87704df84.git example
    ```
 
-3. Set your working directory to the `pulp_installer` directory.
+3. Set your working directory to the `example` directory created above.
 
-4. Copy the playbooks and variable files from the `example` directory into `pulp_installer` directory:
-
-   ```
-   cp ../example/* .
-   ```
-
-5. Within the variable file `enduser-install-vars.yml` change the value of `pulp_default_admin_password` (initial password for the Pulp admin user).
+4. Within the variable file `enduser-install-vars.yml` change the value of `pulp_default_admin_password` (initial password for the Pulp admin user).
 
 
-6. Install Ansible role dependencies by running the following commands to download roles from [Community Galaxy](https://galaxy.ansible.com):
+5. Install Pulp Installer role dependencies by running the following commands to download roles from [Community Galaxy](https://galaxy.ansible.com):
 
     ```
-    $ ansible-galaxy install -r requirements.yml
-    ```
-
-    ```
-    $ ansible-galaxy install chouseknecht.ansible_galaxy_config
-    ```
-
-    ```
-    $ ansible-galaxy collection install pulp.squeezer
+    $ ansible-galaxy install -r ~/.ansible/collections/ansible_collections/pulp/pulp_installer/requirements.yml
     ```
 
 5. Run the `enduser-install.yml` playbook
