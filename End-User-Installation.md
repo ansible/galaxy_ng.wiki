@@ -7,6 +7,7 @@ Future iterations will include support for installing from RPMs and installing t
 - [Installation Steps](#Installation-steps)
 - [Logging in](#Logging-in)
 - [Uploading a collection](#Uploading-a-collection)
+- [Running admin commands](#Running-admin-commands)
 - [Working with the importer](#Working-with-the-importer)
 
 ## Requirements
@@ -106,6 +107,27 @@ With [Ansible](https://github.com/ansible/ansible) installed, you can publish a 
    Waiting until Galaxy import task http://localhost/api/galaxy/v3/imports/collections/b8155faf-e6af-4873-9cf0-ce4c8b30e166/ has completed
    Collection has been successfully published and imported to the Galaxy server local_server http://localhost/api/galaxy/
    ```
+
+## Running admin commands
+
+If you need to run Django admin commands, use `pulpcore-manager` by doing the following:
+
+1. Switch to the `pulp` user:
+
+    ```
+    $ sudo su - pulp --shell /bin/bash
+    ```
+2. Set the `PULP_SETTINGS` variable: 
+
+    ```
+    $ export PULP_SETTINGS=/etc/pulp/settings.py
+    ```
+
+3. Run `pulpcore-manager`:
+
+    ```
+    $ /usr/local/lib/pulp/bin/pulpcore-manager
+    ```
 
 ## Working with the importer
 
