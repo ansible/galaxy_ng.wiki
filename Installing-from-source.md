@@ -65,10 +65,10 @@ to any UI code would need to have these same steps applied.
    $ git pull --rebase
    ```
 
-9. Install the Ansible configuration role:
+9. Install the Ansible Galaxy Collection:
 
    ```
-   $ ansible-galaxy install chouseknecht.ansible_galaxy_config
+   $ ansible-galaxy collection install ansible.galaxy_collection -p ./collections
    ```
 
 10. Start the vagrant VM using one of the [available source boxes](https://github.com/pulp/pulplift#available-boxes). For example:
@@ -129,4 +129,4 @@ to any UI code would need to have these same steps applied.
 
 ### Accessing GalaxNG
 
-Access the UI in a web browser at `http://localhost:8080`. The API can be accessed at `http://localhost:8080/api/galaxy/`. To login, the username is *admin* and the password is *password*.
+Access the UI in a web browser at `https://localhost:4433`. The API can be accessed at `https://localhost:4433/api/galaxy/`. To login, the username is *admin* and the password is *password*.
