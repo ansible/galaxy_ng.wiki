@@ -53,7 +53,7 @@ You will be using the Pulp Installer to complete the installation, so please rev
 
 ## Logging in
 
-By default the local Galaxy NG server is listening on port 80. Point your browser to the host where the server was installed, and a login page will be presented. For example, point your browser to `http://127.0.0.1`.
+By default the local Galaxy NG server is listening on port 80. Point your browser to the host where the server was installed, and a login page will be presented. For example, point your browser to `https://127.0.0.1`.
 
 In the login dialog, use "admin" as the username, and the password supplied in your playbook. This is the value of "pulp_default_admin_password".
 
