@@ -41,13 +41,26 @@ You will be using the Pulp Installer to complete the installation, so please rev
     $ ansible-galaxy install -r ~/.ansible/collections/ansible_collections/pulp/pulp_installer/requirements.yml
     ```
 
-5. Run the `enduser-install.yml` playbook
+Finally, you will run the `enduser-install.yml` playbook. The following sections describe two different ways to run the playbook, depending on whether you wish to install from Python packages or from RPMs.
+
+
+### Install using Python packages
 
    The following provides an example of how to start playbook execution. It assumes an inventory file called `hosts` exists in the current directory and contains the target host(s) where Galaxy server is to be installed:
 
-    ```
-    $ ansible-playbook enduser-install.yml -i hosts --extra-vars "@enduser-install-vars.yml"
-    ``` 
+```
+$ ansible-playbook enduser-install.yml -i hosts --extra-vars "@enduser-install-vars.yml"
+``` 
+
+   For more information about inventory files, view [Intro to Ansible Inventory](https://docs.ansible.com/ansible/latest/user_guide/intro_inventory.html)
+
+### Install using upstream RPMs
+
+The following provides an example of how to start playbook execution. It assumes an inventory file called `hosts` exists in the current directory and contains the target host(s) where Galaxy server is to be installed:
+
+```
+$ ansible-playbook enduser-install.yml -i hosts --extra-vars "@upstream-rpm-install-vars.yml"
+``` 
 
    For more information about inventory files, view [Intro to Ansible Inventory](https://docs.ansible.com/ansible/latest/user_guide/intro_inventory.html)
 
