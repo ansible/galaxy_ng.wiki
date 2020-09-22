@@ -18,7 +18,7 @@ You will be using the Pulp Installer to complete the installation, so please rev
 1. Install the Pulp Installer and Ansible Galaxy collections:
 
     ```
-    $ ansible-galaxy collection install pulp.pulp_installer:3.6.3
+    $ ansible-galaxy collection install pulp.pulp_installer
     $ ansible-galaxy collection install ansible.galaxy_collection
     ```
 
