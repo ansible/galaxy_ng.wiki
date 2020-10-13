@@ -36,7 +36,7 @@ The maximum line length for python source code is **100** characters.
     * `Related-Bug`
     * `Related-Issue`
 
-    In rare cases when commit does not reference any issue you may put `No-Issue` line in commit message.
+    In rare cases when a commit does not reference an issue, you may put `No-Issue` in the commit message.
 
 2. Commit that references one or multiple issues must have a change log record for each issue number referenced in the commit message:
 
