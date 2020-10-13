@@ -10,7 +10,7 @@ To run unit and functional tests, [view Running Tests](https://github.com/ansibl
 
 For information on adding a change log entry to your PR that updates the project change log, view [Updating the Change Log](https://github.com/ansible/galaxy_ng/wiki/Updating-the-Change-Log).
 
-For information on opening and tracking issues, please [view Issue Triage](https://github.com/ansible/galaxy_ng/wiki/Issue-Triage).
+To file an issue, visit the [Automation Hub Jira project](https://issues.redhat.com/projects/AAH/issues).
 
 ## Using GalaxyNG
 If you're interested in installing and using a local GalaxyNG server, view our installation guide below. Keep in mind this is all new, and lots of features are in flight, so it's not production ready yet. Your feedback is welcome, so please [file any issues here](https://github.com/ansible/galaxy_ng/issues).
