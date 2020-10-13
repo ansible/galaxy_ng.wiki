@@ -17,31 +17,31 @@ The maximum line length for python source code is **100** characters.
 
 ## Preparing pull requests
 
-1. Each commit message must include at least one reference to the [Jira](https://issues.redhat.com/projects/AAH/issues/) issue in this project in the following format:
-```
-{Label}: AAH-{number}
-```
+1. Each commit message must include at least one reference to an [Automation Hub Jira project](https://issues.redhat.com/projects/AAH/issues/) issue, using the following format:
+    ```
+    {Label}: AAH-{number}
+    ```
 
-The following labels are allowed:
+    The following labels are allowed:
 
-* `Closes-Bug`
-* `Closes-Issue`
-* `Partial-Bug`
-* `Partial-Issue`
-* `Implements`
-* `Partial-Implements`
-* `Issue`
-* `Partial-Issue`
-* `Related`
-* `Related-Bug`
-* `Related-Issue`
+    * `Closes-Bug`
+    * `Closes-Issue`
+    * `Partial-Bug`
+    * `Partial-Issue`
+    * `Implements`
+    * `Partial-Implements`
+    * `Issue`
+    * `Partial-Issue`
+    * `Related`
+    * `Related-Bug`
+    * `Related-Issue`
 
-In rare cases when commit does not reference any issue you may put `No-Issue` line in commit message.
+    In rare cases when commit does not reference any issue you may put `No-Issue` line in commit message.
 
 2. Commit that references one or multiple issues must have a change log record for each issue number referenced in the commit message:
 
-```
-CHANGES/{issue}.{suffix}
-```
+    ```
+    CHANGES/{issue}.{suffix}
+    ```
 
-Change log record is required for any label present in the commit message, except `Related`, `Related-Bug`, `Related-Issue`.
+   A change log record is required for any label present in the commit message, except `Related`, `Related-Bug`, `Related-Issue`.
