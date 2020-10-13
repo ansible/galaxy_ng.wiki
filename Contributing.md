@@ -17,9 +17,9 @@ The maximum line length for python source code is **100** characters.
 
 ## Preparing pull requests
 
-1. Each commit message must include at least one reference to the GitHub issue in this project in the following format:
+1. Each commit message must include at least one reference to the [Jira](https://issues.redhat.com/projects/AAH/issues/) issue in this project in the following format:
 ```
-{Label}: #{number}
+{Label}: AAH-{number}
 ```
 
 The following labels are allowed:
