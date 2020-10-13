@@ -1,7 +1,7 @@
 The CHANGES.rst file is managed using the [Towncrier tool](https://github.com/hawkowl/towncrier),
 and all non trivial changes must be accompanied by a news entry.
 
-To add an entry to the news file, you first need an issue in [galaxy_ng](https://github.com/ansible/galaxy_ng) describing the change you want to make. Once you have an issue, take its number and create a file inside of the `CHANGES/` directory named after that issue number with an extension of `.feature`, `.bugfix`, `.doc`, `.removal`, or `.misc`. For example, if your issue number is `3543` and it fixes a bug, you would create the file `CHANGES/3543.bugfix`.
+To add an entry to the news file, you first need an issue in [Jira](https://issues.redhat.com/projects/AAH/issues/) describing the change you want to make. Once you have an issue, take its number and create a file inside of the `CHANGES/` directory named after that issue number with an extension of `.feature`, `.bugfix`, `.doc`, `.removal`, or `.misc`. For example, if your issue number is `AAH-3543` and it fixes a bug, you would create the file `CHANGES/3543.bugfix`.
 
 PRs can span multiple categories by creating multiple file. For instance, if you added a feature
 and deprecated an old feature at the same time, you would create `CHANGES/NNNN.feature` and
