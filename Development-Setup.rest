@@ -115,9 +115,9 @@ Next, run the following steps to build your local development environment:
       .. code-block:: python
 
         >>> from pulp_ansible.app.models import AnsibleRepository, AnsibleDistribution
-        >>> repo = AnsibleRepository.objects.create(name='automation-hub')
-        >>> AnsibleDistribution.objects.create(name='automation-hub', base_path='automation-hub', repository=repo)
-        <AnsibleDistribution: automation-hub>
+        >>> repo = AnsibleRepository.objects.create(name='published')
+        >>> AnsibleDistribution.objects.create(name='published', base_path='published', repository=repo)
+        <AnsibleDistribution: published>
         >>> # Press <CTRL+D> to exit.
 
 #. Start services
