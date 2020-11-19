@@ -45,3 +45,23 @@ The maximum line length for python source code is **100** characters.
     ```
 
    A change log record is required for any label present in the commit message, except `Related`, `Related-Bug`, `Related-Issue`.
+
+## Branches and version tags
+
+### galaxy_ng
+* In `galaxy_ng` contributions for bugfixes and features should be made to our default branch `master`
+* Version tags within `stable/x.y` branches are used for both our on-prem and cloud releases
+* On-prem releases will use tag format `x.y.z`, examples: `4.2.0` `4.2.1` `4.3.0`
+* Cloud releases will use tag formats of either `x.y.z` or `x.y.z-b#`, examples: `4.2.1` `4.2.2-b1` `4.2.2-b2` `4.2.2`
+* Temporary: for cloud releases the tag will be brought over to `stable/cloud`
+
+#### Environment notes
+* The Red Hat CI environment deploys from `master`
+* Temporary:
+  * Red Hat QA, Stage, and Prod environments deploy from `stable/cloud`
+* Future:
+  * The Red Hat QA environment will deploy from tags: `x.y.z` or `x.y.z-a#` or `x.y.z-b#`
+  * The Red Hat Stage and Prod environments will deploy from tags: `x.y.z` or `x.y.z-b#`
+
+### ansible-hub-ui
+* In `ansible-hub-ui` the `stable/cloud` branch is used for cloud releases
