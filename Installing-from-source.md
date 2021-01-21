@@ -1,19 +1,19 @@
-You can use [Pulplift](https://github.com/pulp/pulplfit) to install, develop and test Pulp plugins, including [GalaxyNG](https://github.com/ansible/galaxy_ng) and [galaxy-importer](https://github.com/ansible/galaxy-importer).
+You can use [Pulp Installer](https://github.com/pulp/pulp_installer) to install, develop and test Pulp plugins, including [GalaxyNG](https://github.com/ansible/galaxy_ng) and [galaxy-importer](https://github.com/ansible/galaxy-importer).
 
-Start by installing the [Pulplift requirements](https://github.com/pulp/pulplift#requirements):
+Start by installing the [Pulp Installer requirements](https://pulp-installer.readthedocs.io/en/latest/pulplift/#requirements):
 
 #### Note
-When using Virtualbox, install the `virtualbox-sshfs` plugin for file sharing. Pulplift assumes you have it installed, but the Pulplift docs list it as *recommended*.
+When using Virtualbox, install the `virtualbox-sshfs` plugin for file sharing. Pulp Installer assumes you have it installed, but the Pulp Installer docs list it as *recommended*.
 
 Here are the basic steps to provision and run a virtualbox:
 
-1. If you haven't already done so, clone the `pulplift` project:
+1. If you haven't already done so, clone the `pulp_installer` project:
 
    ```
-   $ git clone git@github.com:pulp/pulplift.git
+   $ git clone git@github.com:pulp/pulp_installer
    ```
 
-2. In the same directory as the `pulplift` clone, clone `pulpcore` and dependent plugins, including the `galaxy_ng` and `galaxy-importer` projects:
+2. In the same directory as the `pulp_installer` clone, clone `pulpcore` and dependent plugins, including the `galaxy_ng` and `galaxy-importer` projects:
 
    ```
    $ git clone git@github.com:pulp/pulp_ansible.git
@@ -39,10 +39,10 @@ to any UI code would need to have these same steps applied.
    git clone git@gist.github.com:629ba52d68301cc9798227b87704df84.git example
    ```
    
-5. Set your working directory to the `pulplift` directory:
+5. Set your working directory to the `pulp_installer` directory:
 
    ```
-   $ cd pulplift
+   $ cd pulp_installer
    ```
 
 6. Update the submodules:
