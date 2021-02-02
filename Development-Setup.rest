@@ -173,3 +173,51 @@ For example you want to work on ``galaxy-importer`` project and run development 
     $ ./compose down
     $ ./compose up -d
 
+
+Steps to run dev environment with specific upstream branch
+----------------------------------------------------------
+
+1. **Clone** locally `galaxy_ng`, `pulpcore` and `pulp_ansible` all the
+   repos must be located at the same directory level.
+   ```
+   cd ~/projects/
+   git clone https://github.com/pulp/pulpcore
+   git clone https://github.com/pulp/pulp_ansible
+   git clone https://github.com/ansible/galaxy_ng
+   # and optionally
+   git clone https://github.com/ansible/ansible-hub-ui
+   git clone https://github.com/ansible/galaxy_importer
+   ```
+2. **Checkout to desired branches.**
+    `pulp_ansible` master is compatible with a specific range of `pulpcore`
+   versions. So the recommended is to checkout to specific branch or
+   tag following the contraints defined on pulp_ansible/requirements.txt
+   or leave it checked out to master if you know it is compatible with
+   the pulp_ansible branch you have.
+   Example:
+   ```
+   cd ~/projects/pulpcore
+   git checkout 3.9.0
+   ```
+   This is also possible to checkout to specific pull-requests by its
+   `refs/pull/id`.
+3. Edit the `galaxy_ng/.compose.env` file.
+   ```
+   cd ~/projects/galaxy_ng
+   cat .compose.env
+
+   COMPOSE_PROFILE=standalone
+   DEV_SOURCE_PATH='pulpcore:pulp_ansible:galaxy_ng'
+   LOCK_REQUIREMENTS=0
+   ```
+   **DEV_SOURCE_PATH** refers to the repositories you cloned
+   locally, the order is important from the highest to the low
+   dependecy, otherwise pip will raise version conflicts.
+
+   So **pulpcore** is a dependency to **pulp_ansible** which is a dependency to **galaxy_ng**, this order must be respected on **DEV_SOURCE_PATH** variable.
+
+   **LOCK_REQUIREMENTS** when set to 0 it tells docker to
+   bypass the install of pinned requirements and rely
+   only on packages defined on `setup.py` for each repo.
+4. Run `./compose build` to make those changes efective.
+5. Run desired compose command: `./compose up`, `./compose run` etc...
