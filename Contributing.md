@@ -53,12 +53,12 @@ The maximum line length for python source code is **100** characters.
 * Version tags within `stable/x.y` branches are used for both our on-prem and cloud releases
 * On-prem releases will use tag format `x.y.z`, examples: `4.2.0` `4.2.1` `4.3.0`
 * Cloud releases will use tag formats of either `x.y.z` or `x.y.zb#`, examples: `4.2.1` `4.2.2b1` `4.2.2b2` `4.2.2`
-* Temporary: for cloud releases the commits will be merged into `stable/cloud`
+* Temporary: for cloud releases the commits will be merged into `stable`
 
 #### Environment notes
 * The Red Hat CI environment deploys from `master`
 * Temporary:
-  * Red Hat QA, Stage, and Prod environments deploy from `stable/cloud`
+  * Red Hat QA, Stage, and Prod environments deploy from `stable`
 * Future:
   * The Red Hat QA environment will deploy from tags: `x.y.z` or `x.y.za#` or `x.y.zb#`
   * The Red Hat Stage and Prod environments will deploy from tags: `x.y.z` or `x.y.zb#`
