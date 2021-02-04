@@ -219,5 +219,5 @@ Steps to run dev environment with specific upstream branch
    **LOCK_REQUIREMENTS** when set to 0 it tells docker to
    bypass the install of pinned requirements and rely
    only on packages defined on `setup.py` for each repo.
-4. Run `./compose build` to make those changes efective.
+4. Run `./compose build` to make those changes effective.
 5. Run desired compose command: `./compose up`, `./compose run` etc...
