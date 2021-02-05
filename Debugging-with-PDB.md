@@ -42,6 +42,26 @@ On a separate terminal start the django server with debugging enabled.
 ```bash
 ./compose run --rm --service-ports api /bin/bash -c "pip install ipython ipdb && ./entrypoint.sh manage runserver 0.0.0.0:8000"
 ```
+
+**alternatively**
+
+```
+# Run only bash session on container
+./compose run --rm --service-ports api /bin/bash
+
+# Once in container console install needed deps.
+pip install ipdb
+
+# then run django-admin commands directly.
+
+# serve the API
+django-admin runserver 0.0.0.0:8000
+
+# tests
+django-admin test -v 2 galaxy_ng.tests.unit
+```
+
+
 #### Add the breakpoint
 
 On the codeline you want to debug add:
