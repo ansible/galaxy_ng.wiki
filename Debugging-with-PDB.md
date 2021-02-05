@@ -43,7 +43,9 @@ On a separate terminal start the django server with debugging enabled.
 ./compose run --rm --service-ports api /bin/bash -c "pip install ipython ipdb && ./entrypoint.sh manage runserver 0.0.0.0:8000"
 ```
 
-**alternatively**
+#### alternatives
+
+##### Keep the container bash session opened.
 
 ```
 # Run only bash session on container
@@ -61,6 +63,13 @@ django-admin runserver 0.0.0.0:8000
 django-admin test -v 2 galaxy_ng.tests.unit
 ```
 
+##### Customize your docker-compose profile.
+
+>  ---
+
+- **TODO:** @alikins will add instruction here.
+
+> ---
 
 #### Add the breakpoint
 
