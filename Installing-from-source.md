@@ -39,7 +39,7 @@ to any UI code would need to have these same steps applied.
    git clone git@gist.github.com:3e181f7931d12068cd09b9dde3a2c09e.git example
    ```
 
-ref: https://gist.github.com/rochacbruno/3e181f7931d12068cd09b9dde3a2c09e
+    ref: https://gist.github.com/rochacbruno/3e181f7931d12068cd09b9dde3a2c09e
 
 5. Set your working directory to the `pulplift` directory:
 
