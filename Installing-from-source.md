@@ -82,8 +82,8 @@ pulp_install_plugins:
     source_dir: "/home/vagrant/devel/pulp_ansible"
   galaxy-ng:
     source_dir: "/home/vagrant/devel/galaxy_ng"
-  pulp-container:
-    source_dir: "/home/vagrant/devel/pulp_container"
+  # pulp-container:
+  #   source_dir: "/home/vagrant/devel/pulp_container"
 # Vagrant source install Required
 pulp_user: "vagrant"
 developer_user: "vagrant"
