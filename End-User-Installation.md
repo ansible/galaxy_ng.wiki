@@ -15,12 +15,11 @@ You will be using the Pulp Installer to complete the installation, so please rev
 
 ## Installation steps
 
-1. Install the Pulp Installer, Ansible Galaxy collections, and dependencies:
+1. Install the Pulp Installer and Ansible Galaxy collections:
 
     ```
     $ ansible-galaxy collection install pulp.pulp_installer
     $ ansible-galaxy collection install ansible.galaxy_collection
-    $ ansible-galaxy install geerlingguy.postgresql
     ```
 
 2. Clone the gist containing Ansible playbooks and variable files needed to complete the install into a directory called `example`:
