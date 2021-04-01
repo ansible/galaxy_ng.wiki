@@ -250,6 +250,18 @@ To do a 'patch' version bump, for example:
 
 The above command will rev the 'patch' level and update all the files that use it.
 
+Note: Currently, the bump2version config does not git commit or git tag the
+changes. So after bumping the version, you need to commit the changes and tag
+manually.
+
+```
+   $ git commit -v -a
+   $ git tag $NEWVERSION
+```
+
+bump2version can also do this automatically if we want to enable it.
+
+
 Debugging
 ---------
 
