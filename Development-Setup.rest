@@ -222,6 +222,34 @@ Steps to run dev environment with specific upstream branch
 4. Run `./compose build` to make those changes effective.
 5. Run desired compose command: `./compose up`, `./compose run` etc...
 
+Bumping The Version
+-------------------
+
+The canonical source of truth for the 'version' is now in
+setup.cfg in the `bumpversion` stanza:
+
+``` ini
+[bumpversion]
+current_version = 4.3.0.dev
+```
+
+To update version, it is recommended to "bump" the version instead
+of explicitly specifying it.
+
+Use bump2version to increment the 'version' string wherever
+it is needed. 
+
+It can 'bump' the 'patch', 'minor', 'major' version components.
+
+There are also Makefile targets for bumping versions.
+To do a 'patch' version bump, for example:
+
+```
+ $ make dev/bumpversion-patch
+```
+
+The above command will rev the 'patch' level and update all the files that use it.
+
 Debugging
 ---------
 
