@@ -20,13 +20,14 @@ $ cd example
 
 The playbook references an example collection artifact, download the example collection [by clicking here](https://galaxy.ansible.com/download/newswangerd-collection_demo-1.0.10.tar.gz).
 
-```
+
+``` yaml
 ---
 - hosts: all
   vars:
     galaxy_api_url: http://localhost:5001/api/automation-hub/
     galaxy_username: admin
-    galaxy_password: password
+    galaxy_password: admin
     galaxy_namespace:
       name: "newswangerd"
       description: "Example collections"
@@ -69,12 +70,18 @@ The playbook references an example collection artifact, download the example col
         body:
           name: "{{ galaxy_namespace.name }}"
           description: "{{ galaxy_namespace.description }}"
-          groups:
-            - name: "system:partner-engineers"
+          groups: []
+          # Or to use a group ('folks' in this example)
+          # groups:
+          #   - name: "folks"
+          #     object_permissions:
+          #       - upload_to_namespace
+          #       - change_namespace
         return_content: yes
         status_code: 201
       register: galaxy_namespace_response
       when: galaxy_namespace_check.status == 404
+      ignore_errors: true
 
     - debug:
         var: galaxy_namespace_response
@@ -94,6 +101,8 @@ The playbook references an example collection artifact, download the example col
       shell:
         cmd: ANSIBLE_CONFIG=./ansible.cfg ansible-galaxy collection publish -v {{ galaxy_collection_path }}
 ```
+
+
 
 ### Authenticating with the Galaxy server
 
