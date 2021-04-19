@@ -64,4 +64,8 @@ The maximum line length for python source code is **100** characters.
   * The Red Hat Stage and Prod environments will deploy from tags: `x.y.z` or `x.y.zb#`
 
 ### ansible-hub-ui
-* In `ansible-hub-ui` the `stable/cloud` branch is used for cloud releases
+* In `ansible-hub-ui` the `prod-stable` branch is used for cloud releases.
+* `qa-beta` and `ci-beta` deploy from `master`
+* `qa-stable` and `ci-stable` deploy from `master-stable`
+* Future:
+  * Same as `galaxy_ng`
