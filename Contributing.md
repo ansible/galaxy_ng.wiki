@@ -50,18 +50,13 @@ The maximum line length for python source code is **100** characters.
 
 ### galaxy_ng
 * In `galaxy_ng` contributions for bugfixes and features should be made to our default branch `master`
-* Version tags within `stable/x.y` branches are used for both our on-prem and cloud releases
-* On-prem releases will use tag format `x.y.z`, examples: `4.2.0` `4.2.1` `4.3.0`
-* Cloud releases will use tag formats of either `x.y.z` or `x.y.zb#`, examples: `4.2.1` `4.2.2b1` `4.2.2b2` `4.2.2`
-* Temporary: for cloud releases the commits will be merged into `stable`
+* On-prem releases will come from a `stable/x.y` branch and use tag format `x.y.z`, examples: `4.2.0` `4.2.1` `4.3.0`
+* Cloud releases will come from the `stable` branch and use tag format `x.ycloud##` using current `x.y` from [`__init__.py`](https://github.com/ansible/galaxy_ng/blob/master/galaxy_ng/app/__init__.py), examples: `4.4cloud03`, `4.5cloud01`
 
 #### Environment notes
 * The Red Hat CI environment deploys from `master`
 * Temporary:
   * Red Hat QA, Stage, and Prod environments deploy from `stable`
-* Future:
-  * The Red Hat QA environment will deploy from tags: `x.y.z` or `x.y.za#` or `x.y.zb#`
-  * The Red Hat Stage and Prod environments will deploy from tags: `x.y.z` or `x.y.zb#`
 
 ### ansible-hub-ui
 * In `ansible-hub-ui` the `prod-stable` branch is used for cloud releases.
