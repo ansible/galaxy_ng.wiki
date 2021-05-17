@@ -155,6 +155,23 @@ Post Build Setup
         >>> user.groups.add(pe_group)
         >>> user.save()
 
+Push Container Images
+---------------------
+
+To push images into the container image registry hosted by galaxy_ng (via pulp_container), you need to tag an image first to tell Docker or Podman that you want to associate the image with the registry. On a local development setup, the pulp_container runs along with the Galaxy API on port 5001.
+
+Tag am image like this:
+
+	docker image tag <IMAGE_ID> localhost:5001/<NAME>:<VERSION>
+
+or, to associate with a namespace:
+
+	docker image tag <IMAGE_ID> localhost:5001/<NAMESPACE>/<NAME>:<VERSION>
+
+And then push the image and the engine will upload it to the now-associated registry:
+
+	docker push localhost:5001/testflat
+
 Additional Dependencies
 -----------------------
 
