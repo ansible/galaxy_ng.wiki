@@ -39,17 +39,43 @@ vagrant plugin install vagrant-hostmanager   # to manage local dns
 ## 2. Clone the repositories from source
 
 ```bash
+# required
 git clone git@github.com:pulp/pulp_installer
-
 git clone git@github.com:pulp/pulp_ansible.git
 git clone git@github.com:pulp/pulp_container.git
-git clone git@github.com:pulp/pulpcore.git
 git clone git@github.com:ansible/galaxy_ng.git
+
+# optional
+git clone git@github.com:pulp/pulpcore.git
 git clone git@github.com:ansible/galaxy-importer.git
 git clone git@github.com:ansible/ansible-hub-ui.git
 ```
 
+Ensure repositories are located on the same folder level
+
+```bash
+$ tree -a -L 1
+.
+├── ansible-hub-ui/
+├── galaxy-importer/
+├── galaxy_ng/
+├── pulp_ansible/
+├── pulp_container/
+├── pulpcore/
+└── pulp_installer/
+```
+
 > Ensure that on each repository you are checked out to the desired branch or tag, by default it will be all checked out to the main branch (master).
+
+**Example:** At the time of the writing of this page, galaxy_ng requires pulpcore 3.11 so it is required to checkout local repo to desired branch/tag.
+
+```bash
+cd pulpcore
+git checkout 3.11
+cd ..
+```
+
+Repeat with other repos, take a look at https://github.com/ansible/galaxy_ng/blob/master/setup.py#L79-L87 to check which versions of each repo source galaxy_ng is compatible with, or checkout to master if you are aware of incompatibilities. 
 
 ## 3. Set your working directory to the `pulp_installer` repo
 
@@ -70,13 +96,25 @@ git pull --rebase
 git submodule update --init
 ```
 
-## 6. In the root of `pulp_installer` create a new file called `local.dev-config.yml`
+## 6. In the root of `pulp_installer` create a new file named `local.dev-config.yml` and paste the following contents.
 
+`local.dev-config.yml`
 ```yaml
+---
+# Set this __galaxy variables according to your needs.
+# __galaxy_profile: 'insights'or 'standalone'
+__galaxy_profile: 'standalone'
+# __galaxy_dev_source_path: `:` separated relative paths to the repos you cloned.
+__galaxy_dev_source_path: 'pulpcore:pulp_ansible:pulp_container:galaxy_ng:galaxy-importer'
+# __galaxy_lock_requirements: Set to 0 to avoid pinning of galaxy_ng/setup.py versions
+__galaxy_lock_requirements: '0'
 
+# Pulp settings
 pulp_devel_supplement_bashrc: true
 pulp_default_admin_password: password
 pulp_webserver_disable_https: true
+# pulp_install_plugins: lists all plugins to be installed from local cloned source
+#   /home/vagrant/devel/ is mounted to the folder where you cloned repos locally.
 pulp_install_plugins:
   pulp-ansible:
     source_dir: "/home/vagrant/devel/pulp_ansible"
@@ -84,7 +122,6 @@ pulp_install_plugins:
     source_dir: "/home/vagrant/devel/galaxy_ng"
   pulp-container:
     source_dir: "/home/vagrant/devel/pulp_container"
-# Vagrant source install Required
 pulp_user: "vagrant"
 developer_user: "vagrant"
 developer_user_home: "/home/vagrant"
@@ -107,13 +144,15 @@ pulp_settings:
 
 ## 8. Start the vagrant VM 
 
-Use of the the [available boxes](https://pulp-installer.readthedocs.io/en/latest/pulplift/#available-boxes)
+Use of the the [available boxes](https://pulp-installer.readthedocs.io/en/latest/pulplift/#available-boxes) or run `vagrant status` to see the list of available boxes.
 
 Example:
 
+**NOTE** the following commands must run inside `pulp_installer` directory.
+
 ```bash
-vagrant up --provider=libvirt pulp3-source-fedora32  # recommended
-vagrant up --provider=libvirt pulp3-source-centos7
+vagrant up --provider=libvirt pulp3-source-fedora34  # recommended
+vagrant up --provider=libvirt pulp3-source-centos8   # if you need RHEL specific features
 ```
 
 > The above command will use `--provider` to provision a Vm and you use `libvirt` or `virtualbox`, ensure the respective service is running and accessible. Then it will use `local.dev-config.yml` to configure the VM.
@@ -131,11 +170,9 @@ You can use the virtualbox application or virt-manager to check the state of the
 
 
 **Pulp-Installer** will expose the services on the DNS `<box-name>.localhost.example.com` for example, if you installed on a fedora system 
-it will be http://pulp3-source-fedora33.localhost.example.com/ui/
+it will be http://pulp3-source-fedora34.localhost.example.com/ui/
 
-If you installed `vagrant-hostmanager` you can then run `vagrant hostmanager` to update your hosts file otherwise you will need to add manually to the `/etc/hosts` file.
-
-run `vagrant ssh` to connect to the VM and then `ifconfig` to see its ipaddress and then. 
+If you installed `vagrant-hostmanager` you can then run `vagrant hostmanager` to update your hosts file otherwise you will need to add manually to the `/etc/hosts` file. run `vagrant ssh` to connect to the VM and then `ifconfig` to see its ipaddress and then. 
 
 ```bash=
 # /etc/hosts
