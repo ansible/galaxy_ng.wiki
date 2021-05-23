@@ -74,10 +74,14 @@ cd pulpcore
 git checkout 3.11
 cd ../pulp_ansible
 git checkout 0.7.3
+cd ../pulp_container
+git checkout 2.5.2
 cd ..
 ```
 
 Repeat with other repos, take a look at https://github.com/ansible/galaxy_ng/blob/master/setup.py#L79-L87 to check which versions of each repo source galaxy_ng is compatible with, or checkout to master if you are aware of incompatibilities. 
+
+> **WARNING:** When provisioning the VM you can see errors such as `Version Conflict Error` and those errors are all related to set the correct version/branch/tag on each repo, this must be done manually.
 
 ## 3. Set your working directory to the `pulp_installer` repo
 
@@ -161,12 +165,8 @@ vagrant up --provider=libvirt pulp3-source-centos8   # if you need RHEL specific
 
 You can use the virtualbox application or virt-manager to check the state of the VM or run `vagrant status`
 
-> ***NOTE***
-> When using Centos 8, [there's currently a bug](https://github.com/dustymabe/vagrant-sshfs/pull/111) in `vagrant-sshfs` that causes the `fuse-sshfs` package to not install in the guest. Until that gets fixed, best to use Fedora 31+ to test an Enterprise Linux distro.
->     
->To use Centos 8 with Virtualbox (assuming the `vagrant-sshfs` issue is fixed), check `vagrant/boxes.d/30-source.yaml` to see if the box being referenced points to a URL. If so, take a look at `https://cloud.centos.org/centos/8-stream/x86_64/images/`, and update the URL to reference an image that's compatible with Virtualbox. The delivered URL was pointing to a Libvirt compatible box.
->
->  If using Centos 7 with a clone of the `ansible-hub-ui` project, the UI will not build without first upgrading the version of Node. This might be accomplished by adding an inline script to the config section of the `Vagrantfile`. Otherwise, expect the build to fail :-(
+
+> **WARNING** This command may take several minutes to run, it may ask your root password and in case of `Version Conflict Error` refer to https://github.com/ansible/galaxy_ng/wiki/Installing-from-source---development-environment/_edit#2-clone-the-repositories-from-source step.
 
 ## 9. Acessing Galaxy NG and PULP
 
@@ -179,8 +179,10 @@ If you installed `vagrant-hostmanager` you can then run `vagrant hostmanager` to
 ```bash=
 # /etc/hosts
 ...
-192.168.121.51 pulp3-source-fedora33.localhost.example.com
+192.168.121.51 pulp3-source-fedora34.localhost.example.com
 ```
+
+To enter the **SSH** just run `vagrant ssh` 
 
 ## 10. Optional - Switch to the source version of `galaxy-importer` by doing the following:
 
@@ -220,6 +222,16 @@ If you installed `vagrant-hostmanager` you can then run `vagrant hostmanager` to
     INFRA_OSD = False
     ```
     
+
+## Troubleshooting
+
+> ***NOTE***
+> When using Centos 8, [there's currently a bug](https://github.com/dustymabe/vagrant-sshfs/pull/111) in `vagrant-sshfs` that causes the `fuse-sshfs` package to not install in the guest. Until that gets fixed, best to use Fedora 31+ to test an Enterprise Linux distro.
+>     
+>To use Centos 8 with Virtualbox (assuming the `vagrant-sshfs` issue is fixed), check `vagrant/boxes.d/30-source.yaml` to see if the box being referenced points to a URL. If so, take a look at `https://cloud.centos.org/centos/8-stream/x86_64/images/`, and update the URL to reference an image that's compatible with Virtualbox. The delivered URL was pointing to a Libvirt compatible box.
+>
+>  If using Centos 7 with a clone of the `ansible-hub-ui` project, the UI will not build without first upgrading the version of Node. This might be accomplished by adding an inline script to the config section of the `Vagrantfile`. Otherwise, expect the build to fail :-(
+
 # Tips and tricks
 
 The installation comes with some useful [dev aliases](https://pulp-installer.readthedocs.io/en/latest/roles/pulp_devel/#aliases), once in a `vagrant ssh` session you can:
