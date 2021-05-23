@@ -83,7 +83,7 @@ Repeat with other repos, take a look at https://github.com/ansible/galaxy_ng/blo
 
 > **WARNING:** When provisioning the VM you can see errors such as `Version Conflict Error` and those errors are all related to set the correct version/branch/tag on each repo, this must be done manually.
 
-## 3. Set your working directory to the `pulp_installer` repo
+## 3. Set your working directory to the `pulp_installer` directory
 
 ```bash 
 cd pulp_installer
@@ -163,7 +163,7 @@ vagrant up --provider=libvirt pulp3-source-centos8   # if you need RHEL specific
 
 > The above command will use `--provider` to provision a Vm and you use `libvirt` or `virtualbox`, ensure the respective service is running and accessible. Then it will use `local.dev-config.yml` to configure the VM.
 
-You can use the virtualbox application or virt-manager to check the state of the VM or run `vagrant status`
+You can use the virtualbox application or virt-manager to check the state of the VM or run `vagrant status pulp3-source-fedora34`
 
 
 > **WARNING** This command may take several minutes to run, it may ask your root password and in case of `Version Conflict Error` refer to https://github.com/ansible/galaxy_ng/wiki/Installing-from-source---development-environment/_edit#2-clone-the-repositories-from-source step.
@@ -174,7 +174,7 @@ You can use the virtualbox application or virt-manager to check the state of the
 **Pulp-Installer** will expose the services on the DNS `<box-name>.localhost.example.com` for example, if you installed on a fedora system 
 it will be http://pulp3-source-fedora34.localhost.example.com/ui/
 
-If you installed `vagrant-hostmanager` you can then run `vagrant hostmanager` to update your hosts file otherwise you will need to add manually to the `/etc/hosts` file. run `vagrant ssh` to connect to the VM and then `ifconfig` to see its ipaddress and then. 
+If you installed `vagrant-hostmanager` you can then run `vagrant hostmanager` to update your hosts file otherwise you will need to add manually to the `/etc/hosts` file. run `vagrant ssh pulp3-source-fedora34` to connect to the VM and then `ifconfig` to see its ipaddress and then. 
 
 ```bash=
 # /etc/hosts
@@ -182,13 +182,13 @@ If you installed `vagrant-hostmanager` you can then run `vagrant hostmanager` to
 192.168.121.51 pulp3-source-fedora34.localhost.example.com
 ```
 
-To enter the **SSH** just run `vagrant ssh` 
+To enter the **SSH** just run `vagrant ssh pulp3-source-fedora34` 
 
 ## 10. Optional - Switch to the source version of `galaxy-importer` by doing the following:
 
     ```
     ## SSH into the vagrant box: 
-    $ vagrant ssh pulp3-source-fedora32
+    $ vagrant ssh pulp3-source-fedora34
     
     ## Within the vagrant box, install the local copy of `galaxy-importer` and restart Pulp:
     $ source /usr/local/lib/pulp/bin/activate
@@ -231,6 +231,20 @@ To enter the **SSH** just run `vagrant ssh`
 >To use Centos 8 with Virtualbox (assuming the `vagrant-sshfs` issue is fixed), check `vagrant/boxes.d/30-source.yaml` to see if the box being referenced points to a URL. If so, take a look at `https://cloud.centos.org/centos/8-stream/x86_64/images/`, and update the URL to reference an image that's compatible with Virtualbox. The delivered URL was pointing to a Libvirt compatible box.
 >
 >  If using Centos 7 with a clone of the `ansible-hub-ui` project, the UI will not build without first upgrading the version of Node. This might be accomplished by adding an inline script to the config section of the `Vagrantfile`. Otherwise, expect the build to fail :-(
+
+# Working on master branches
+
+ **I need to work on pulp_ansible or pulp_container master how do I do?**
+
+If you need to work on pulp_ansible,pulpcore or pulp_container master branches do the following:
+
+1. first do the normal provisioning using compatible versions/tags/branched *described above*
+2. ssh in to the VM `vagrant ssh pulp3-source-fedora34`
+3. stop pulp serviced `pstop`
+4. go to the repo and checkout to the desired branch or tag, you can do that inside VM in `/home/vagrant/devel` or on your local host directory as they are mounted inside VM.
+5. Run `workon pulp` inside the VM ssh session and then run `django-admin migrate` and resolve any conflict
+6. restart pulp services `pstart`
+
 
 # Tips and tricks
 
