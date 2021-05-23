@@ -67,11 +67,13 @@ $ tree -a -L 1
 
 > Ensure that on each repository you are checked out to the desired branch or tag, by default it will be all checked out to the main branch (master).
 
-**Example:** At the time of the writing of this page, galaxy_ng requires pulpcore 3.11 so it is required to checkout local repo to desired branch/tag.
+**Example:** At the time of the writing of this page, galaxy_ng requires pulpcore 3.11 and pulp_ansible 0.7.3 so it is required to checkout local repo to desired branch/tag.
 
 ```bash
 cd pulpcore
 git checkout 3.11
+cd ../pulp_ansible
+git checkout 0.7.3
 cd ..
 ```
 
