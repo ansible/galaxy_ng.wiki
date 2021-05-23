@@ -44,9 +44,9 @@ git clone git@github.com:pulp/pulp_installer
 git clone git@github.com:pulp/pulp_ansible.git
 git clone git@github.com:pulp/pulp_container.git
 git clone git@github.com:ansible/galaxy_ng.git
+git clone git@github.com:pulp/pulpcore.git
 
 # optional
-git clone git@github.com:pulp/pulpcore.git
 git clone git@github.com:ansible/galaxy-importer.git
 git clone git@github.com:ansible/ansible-hub-ui.git
 ```
