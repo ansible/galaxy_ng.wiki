@@ -23,7 +23,7 @@ sudo dnf install ansible vagrant-libvirt vagrant-sshfs @virtualization
 On other host systems you can refer to the package manager and search 
 for equivalent packages. E.g: `pacman -S vagrant`
 
-Install required vagrant plugins
+Install required vagrant plugins (unless already installed system-wide)
 
 ```bash
 vagrant plugin install vagrant-sshfs
@@ -71,7 +71,7 @@ $ tree -a -L 1
 
 ```bash
 cd pulpcore
-git checkout 3.11
+git checkout 3.11  # note 3.11 is a branch, thus NEWER than 3.11.1 indicated in setup.py
 cd ../pulp_ansible
 git checkout 0.7.3
 cd ../pulp_container
@@ -165,6 +165,7 @@ vagrant up --provider=libvirt pulp3-source-centos8   # if you need RHEL specific
 
 You can use the virtualbox application or virt-manager to check the state of the VM or run `vagrant status pulp3-source-fedora34`
 
+> **NOTE**: the `libvirt` plugin is not available on all platforms, skip `--provider=libvirt` if things break.
 
 > **WARNING** This command may take several minutes to run, it may ask your root password and in case of `Version Conflict Error` refer to https://github.com/ansible/galaxy_ng/wiki/Installing-from-source---development-environment/_edit#2-clone-the-repositories-from-source step.
 
@@ -183,6 +184,9 @@ If you installed `vagrant-hostmanager` you can then run `vagrant hostmanager` to
 ```
 
 To enter the **SSH** just run `vagrant ssh pulp3-source-fedora34` 
+
+The http server will either listen on `http://pulp3-source-fedora34.localhost.example.com` (port 80), or on `http://localhost:8080`. (This *probably* depends on the chosen vagrant provider?)
+
 
 ## 10. Optional - Switch to the source version of `galaxy-importer` by doing the following:
 
