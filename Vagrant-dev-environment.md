@@ -169,6 +169,8 @@ You can use the virtualbox application or virt-manager to check the state of the
 
 > **WARNING** This command may take several minutes to run, it may ask your root password and in case of `Version Conflict Error` refer to https://github.com/ansible/galaxy_ng/wiki/Installing-from-source---development-environment/_edit#2-clone-the-repositories-from-source step.
 
+> **WARNING** Vagrant silently ignores `--provider=...` if user before `up`. The right syntax is `vagrant up --provider=...`, not ~~`vagrant --provider=... up`~~.
+
 ## 9. Acessing Galaxy NG and PULP
 
 
@@ -235,6 +237,12 @@ The http server will either listen on `http://pulp3-source-fedora34.localhost.ex
 >To use Centos 8 with Virtualbox (assuming the `vagrant-sshfs` issue is fixed), check `vagrant/boxes.d/30-source.yaml` to see if the box being referenced points to a URL. If so, take a look at `https://cloud.centos.org/centos/8-stream/x86_64/images/`, and update the URL to reference an image that's compatible with Virtualbox. The delivered URL was pointing to a Libvirt compatible box.
 >
 >  If using Centos 7 with a clone of the `ansible-hub-ui` project, the UI will not build without first upgrading the version of Node. This might be accomplished by adding an inline script to the config section of the `Vagrantfile`. Otherwise, expect the build to fail :-(
+>
+> `Call to virConnectOpen failed: Failed to connect socket to '/var/run/libvirt/libvirt-sock': No such file or directory` - `libvirtd` or `libvirt-daemon-system` needs to be installed and running
+>
+> `Call to virConnectOpen failed: authentication unavailable: no polkit agent available to authenticate action 'org.libvirt.unix.manage'` - the current user needs to be a member of the `libvirt` system group
+
+
 
 # Working on master branches
 
