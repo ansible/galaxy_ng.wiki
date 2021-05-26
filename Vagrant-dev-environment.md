@@ -14,16 +14,33 @@
 
 ## 1. Install Vagrant and its plugins
 
-On a fedora system
+#### On a fedora system
 
 ```bash
 sudo dnf install ansible vagrant-libvirt vagrant-sshfs @virtualization
 ```
 
-On other host systems you can refer to the package manager and search 
+#### On a debian system
+
+```bash
+sudo apt install ansible vagrant vagrant-sshfs virtualbox/sid
+```
+
+#### On a Mac
+
+```bash
+brew install ansible
+brew cask install virtualbox
+brew cask install vagrant
+```
+
+#### On other host systems
+you can refer to the package manager and search 
 for equivalent packages. E.g: `pacman -S vagrant`
 
-Install required vagrant plugins (unless already installed system-wide)
+#### Shared, unless the plugins are already installed system-wide
+
+Install required vagrant plugins 
 
 ```bash
 vagrant plugin install vagrant-sshfs
