@@ -114,8 +114,9 @@ cd pulp_installer
 ### 4. make sure you're running the latest code.
 
 ```bash
-git checkout master
-git pull --rebase
+#git checkout master
+#git pull --rebase
+git checkout 9ad2327aaff8b36a9646c110ee96dc005fb0df82 # 3.13.0+ currently fails on health check on stopped workers
 ``` 
 
 ## 5. Initialize its submodules
