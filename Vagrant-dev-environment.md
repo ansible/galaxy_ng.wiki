@@ -23,7 +23,12 @@ sudo dnf install ansible vagrant-libvirt vagrant-sshfs @virtualization
 #### On a debian system
 
 ```bash
+# virtualbox (requires sid in sources)
 sudo apt install ansible vagrant vagrant-sshfs virtualbox/sid
+
+# libvirt
+sudo apt install ansible vagrant vagrant-sshfs vagrant-libvirt dnsmasq libvirt-clients libvirt-daemon libvirt-dbus qemu-system-x86 qemu-utils
+sudo usermod -aG libvirt,libvirt-qemu,libvirtdbus $USER
 ```
 
 #### On a Mac
