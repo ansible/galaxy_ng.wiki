@@ -89,9 +89,7 @@ $ tree -a -L 1
 └── pulp_installer/
 ```
 
-> Ensure that on each repository you are checked out to the desired branch or tag, by default it will be all checked out to the main branch (master).
-
-**Example:** At the time of the writing of this page, galaxy_ng requires pulpcore 3.11 and pulp_ansible 0.7.3 so it is required to checkout local repo to desired branch/tag.
+At this point you can manually checkout each repo to desired branch/tag/commit or **skip this part** and let the installer do it for you with compatible versions listed on the `local.dev-config.yml` 
 
 ```bash
 cd pulpcore
@@ -102,10 +100,6 @@ cd ../pulp_container
 git checkout 2.5.2
 cd ..
 ```
-
-Repeat with other repos, take a look at https://github.com/ansible/galaxy_ng/blob/master/setup.py#L79-L87 to check which versions of each repo source galaxy_ng is compatible with, or checkout to master if you are aware of incompatibilities. 
-
-> **WARNING:** When provisioning the VM you can see errors such as `Version Conflict Error` and those errors are all related to set the correct version/branch/tag on each repo, this must be done manually.
 
 ## 3. Set your working directory to the `pulp_installer` directory
 
@@ -185,6 +179,9 @@ __galaxy_dev_source_path: 'pulpcore:pulp_ansible:pulp_container:galaxy_ng:galaxy
 __galaxy_lock_requirements: '0'
 
 ```
+
+
+> **WARNING:** When provisioning the VM you can see errors such as `Version Conflict Error` and those errors are all related to set the correct version/branch/tag on each repo.
 
 ## 8. Start the vagrant VM 
 
