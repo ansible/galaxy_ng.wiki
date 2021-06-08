@@ -60,6 +60,8 @@ vagrant plugin install vagrant-hostmanager   # to manage local dns
 
 ## 2. Clone the repositories from source
 
+> **TIP:** replace `:pulp/` and `:ansible/` with your own github username if you plan to work on your own forks. 
+
 ```bash
 # required
 git clone git@github.com:pulp/pulp_installer
