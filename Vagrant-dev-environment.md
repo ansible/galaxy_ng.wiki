@@ -130,31 +130,37 @@ git submodule update --init
 `local.dev-config.yml`
 ```yaml
 ---
-# Set this __galaxy variables according to your needs.
-# __galaxy_profile: 'insights'or 'standalone'
-__galaxy_profile: 'standalone'
-# __galaxy_dev_source_path: `:` separated relative paths to the repos you cloned.
-__galaxy_dev_source_path: 'pulpcore:pulp_ansible:pulp_container:galaxy_ng:galaxy-importer'
-# __galaxy_lock_requirements: Set to 0 to avoid pinning of galaxy_ng/setup.py versions
-__galaxy_lock_requirements: '0'
+# Pulp Source
+pulp_source_dir: "/home/vagrant/devel/pulpcore"
+pulp_pip_editable: true
+pulp_git_url: https://github.com/pulp/pulpcore.git
+pulp_git_revision: "3.11"
 
-# Pulp settings
-pulp_devel_supplement_bashrc: true
-pulp_default_admin_password: password
-pulp_webserver_disable_https: true
-# pulp_install_plugins: lists all plugins to be installed from local cloned source
-#   /home/vagrant/devel/ is mounted to the folder where you cloned repos locally.
+# Pulp plugins and Python libs
 pulp_install_plugins:
   pulp-ansible:
     source_dir: "/home/vagrant/devel/pulp_ansible"
-  galaxy-ng:
-    source_dir: "/home/vagrant/devel/galaxy_ng"
+    git_url: https://github.com/pulp/pulp_ansible.git
+    git_revision: "0.7.3"
   pulp-container:
     source_dir: "/home/vagrant/devel/pulp_container"
+    git_url: https://github.com/pulp/pulp_container.git
+    git_revision: "2.5.3"
+  galaxy-importer:
+    source_dir: "/home/vagrant/devel/galaxy-importer"
+    git_url: https://github.com/ansible/galaxy-importer.git
+    git_revision: "v0.3.2"
+  galaxy-ng:
+    source_dir: "/home/vagrant/devel/galaxy_ng"
+
+# Pulp configuration
+pulpcore_version: 3.11
+pulp_devel_supplement_bashrc: true
+pulp_default_admin_password: password
+pulp_webserver_disable_https: true
 pulp_user: "vagrant"
 developer_user: "vagrant"
 developer_user_home: "/home/vagrant"
-pulp_source_dir: "/home/vagrant/devel/pulpcore"
 pulp_workers: 4
 pulp_api_workers: 4
 pulp_settings:
@@ -168,6 +174,15 @@ pulp_settings:
   galaxy_require_content_approval: "False"
   pulp_token_auth_disabled: "True"
   galaxy_api_default_distribution_base_path: "published"
+
+# Galaxy Configuration
+# Set this __galaxy variables according to your needs.
+# __galaxy_profile: 'insights'or 'standalone'
+__galaxy_profile: 'standalone'
+# __galaxy_dev_source_path: `:` separated relative paths to the repos you cloned.
+__galaxy_dev_source_path: 'pulpcore:pulp_ansible:pulp_container:galaxy_ng:galaxy-importer'
+# __galaxy_lock_requirements: Set to 0 to avoid pinning of galaxy_ng/setup.py versions
+__galaxy_lock_requirements: '0'
 
 ```
 
@@ -200,7 +215,9 @@ You can use the virtualbox application or virt-manager to check the state of the
 **Pulp-Installer** will expose the services on the DNS `<box-name>.localhost.example.com` for example, if you installed on a fedora system 
 it will be http://pulp3-source-fedora34.localhost.example.com/ui/
 
-If you installed `vagrant-hostmanager` you can then run `vagrant hostmanager` to update your hosts file otherwise you will need to add manually to the `/etc/hosts` file. run `vagrant ssh pulp3-source-fedora34` to connect to the VM and then `ifconfig` to see its ipaddress and then. 
+If you installed `vagrant-hostmanager` you can then run `vagrant hostmanager` to update your hosts file.
+
+Otherwise you will need to add manually to the `/etc/hosts` file. run `vagrant ssh pulp3-source-fedora34` to connect to the VM and then `ifconfig` to see its ipaddress and then. 
 
 ```bash=
 # /etc/hosts
