@@ -111,12 +111,10 @@ Repeat with other repos, take a look at https://github.com/ansible/galaxy_ng/blo
 cd pulp_installer
 ```
 
-### 4. make sure you're running the latest code.
+### 4. make sure you're running the latest compatible version of pulp_installer.
 
 ```bash
-#git checkout master
-#git pull --rebase
-git checkout 9ad2327aaff8b36a9646c110ee96dc005fb0df82 # 3.13.0+ currently fails on health check on stopped workers
+git checkout 3.11
 ``` 
 
 ## 5. Initialize its submodules
