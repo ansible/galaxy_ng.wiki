@@ -127,7 +127,7 @@ git submodule update --init
 
 ## 6. In the root of `pulp_installer` create a new file named `local.dev-config.yml` and paste the following contents.
 
-`local.dev-config.yml`
+`local.dev-config.yml`  (you can get it here: https://gist.github.com/rochacbruno/75c363eab2dff62f9d48cba47535c072)
 ```yaml
 ---
 # Pulp Source
