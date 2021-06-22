@@ -192,13 +192,13 @@ Example:
 **NOTE** the following commands must run inside `pulp_installer` directory.
 
 ```bash
-vagrant up --provider=libvirt pulp3-source-fedora34  # recommended
+vagrant up --provider=libvirt pulp3-source-fedora33  # recommended
 vagrant up --provider=libvirt pulp3-source-centos8   # if you need RHEL specific features
 ```
 
 > The above command will use `--provider` to provision a Vm and you use `libvirt` or `virtualbox`, ensure the respective service is running and accessible. Then it will use `local.dev-config.yml` to configure the VM.
 
-You can use the virtualbox application or virt-manager to check the state of the VM or run `vagrant status pulp3-source-fedora34`
+You can use the virtualbox application or virt-manager to check the state of the VM or run `vagrant status pulp3-source-fedora33`
 
 > **NOTE**: the `libvirt` plugin is not available on all platforms, skip `--provider=libvirt` if things break.
 
@@ -210,28 +210,28 @@ You can use the virtualbox application or virt-manager to check the state of the
 
 
 **Pulp-Installer** will expose the services on the DNS `<box-name>.localhost.example.com` for example, if you installed on a fedora system 
-it will be http://pulp3-source-fedora34.localhost.example.com/ui/
+it will be http://pulp3-source-fedora33.localhost.example.com/ui/
 
 If you installed `vagrant-hostmanager` you can then run `vagrant hostmanager` to update your hosts file.
 
-Otherwise you will need to add manually to the `/etc/hosts` file. run `vagrant ssh pulp3-source-fedora34` to connect to the VM and then `ifconfig` to see its ipaddress and then. 
+Otherwise you will need to add manually to the `/etc/hosts` file. run `vagrant ssh pulp3-source-fedora33` to connect to the VM and then `ifconfig` to see its ipaddress and then. 
 
 ```bash=
 # /etc/hosts
 ...
-192.168.121.51 pulp3-source-fedora34.localhost.example.com
+192.168.121.51 pulp3-source-fedora33.localhost.example.com
 ```
 
-To enter the **SSH** just run `vagrant ssh pulp3-source-fedora34` 
+To enter the **SSH** just run `vagrant ssh pulp3-source-fedora33` 
 
-The http server will either listen on `http://pulp3-source-fedora34.localhost.example.com` (port 80), or on `http://localhost:8080`. (This *probably* depends on the chosen vagrant provider?)
+The http server will either listen on `http://pulp3-source-fedora33.localhost.example.com` (port 80), or on `http://localhost:8080`. (This *probably* depends on the chosen vagrant provider?)
 
 
 ## 10. Optional - Switch to the source version of `galaxy-importer` by doing the following:
 
     ```
     ## SSH into the vagrant box: 
-    $ vagrant ssh pulp3-source-fedora34
+    $ vagrant ssh pulp3-source-fedora33
     
     ## Within the vagrant box, install the local copy of `galaxy-importer` and restart Pulp:
     $ source /usr/local/lib/pulp/bin/activate
@@ -288,7 +288,7 @@ The http server will either listen on `http://pulp3-source-fedora34.localhost.ex
 If you need to work on pulp_ansible,pulpcore or pulp_container master branches do the following:
 
 1. first do the normal provisioning using compatible versions/tags/branched *described above*
-2. ssh in to the VM `vagrant ssh pulp3-source-fedora34`
+2. ssh in to the VM `vagrant ssh pulp3-source-fedora33`
 3. stop pulp serviced `pstop`
 4. go to the repo and checkout to the desired branch or tag, you can do that inside VM in `/home/vagrant/devel` or on your local host directory as they are mounted inside VM.
 5. Run `workon pulp` inside the VM ssh session and then run `django-admin migrate` and resolve any conflict
