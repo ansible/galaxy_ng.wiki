@@ -33,4 +33,4 @@ Simply add the `backport-x.y` label to any pull request and Patchback will autom
 
 Once a commit has been merged into the corresponding stable branch, please add the `backported-x.y` label to the original pull request to indicate that it has been backported.
 
-See https://github.com/ansible/ansible-hub-ui/pull/422 as an example of a PR that has been backported to Hub 4.2 and 4.3.
+See https://github.com/ansible/ansible-hub-ui/pull/422 as an example of a PR that has been backported to version 4.2 and 4.3.
