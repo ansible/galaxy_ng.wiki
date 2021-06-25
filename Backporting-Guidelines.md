@@ -9,12 +9,12 @@
 	- Ansible
 	- Django
 	- Django Rest Framework
-- **Migrations**: database migrations can break installations. They should be reserved for new releases.
+- **Migrations**: database migrations can break installations and can't be backported without including all previous migrations.
 - **Breaking changes to the API**: breaking changes for APIs should be avoided in new releases at all costs, and if they have to be made, should never be backported. These include:
 	- Removing endpoints
 	- Removing fields from endpoints
 	- Changing the functionality of existing endpoints
-- **Significant changes to the UI**: Users expect the functionality of stable releases to remain unchanged. Making big major changes to the user experience breaks that expectation.
+- **Significant changes to the UI**: Users expect the functionality of stable releases to remain unchanged. Making major changes to the user experience breaks that expectation.
 
 ### Changes that should not be backported without a good reason
 - **New features**: generally speaking, new features should be reserved for new releases. However, in some instances minor features may be back ported if they are requested by product management as long as the don't violate any of the constraints listed above
