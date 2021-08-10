@@ -106,7 +106,7 @@ cd ..
 cd pulp_installer
 ```
 
-### 4. make sure you're running the latest compatible version of pulp_installer.
+## 4. make sure you're running the latest compatible version of pulp_installer.
 
 ```bash
 git checkout 3.11
@@ -118,7 +118,9 @@ git checkout 3.11
 git submodule update --init
 ```
 
-## 6. In the root of `pulp_installer` create a new file named `local.dev-config.yml`, and paste the following contents:
+## 6. Create the installer config file
+
+In the root of the `pulp_installer` directory create a new file named `local.dev-config.yml` with the following contents:
 
 ```yaml
 ---
