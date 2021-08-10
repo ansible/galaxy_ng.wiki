@@ -40,18 +40,17 @@ brew cask install vagrant
 ```
 
 #### On other host systems
-you can refer to the package manager and search 
-for equivalent packages. E.g: `pacman -S vagrant`
+Refer to the package manager and search for equivalent packages. For example, `pacman -S vagrant`
 
-#### Shared, unless the plugins are already installed system-wide
+#### Install vagrant plugins
 
-Install required vagrant plugins 
+Required vagrant plugins:
 
 ```bash
 vagrant plugin install vagrant-sshfs
 ```
 
-Install **optional** plugins
+**Optional** plugins:
 
 ```bash
 vagrant plugin install vagrant-libvirt       # to connect to libvirt 
@@ -113,42 +112,35 @@ cd pulp_installer
 git checkout 3.11
 ``` 
 
-## 5. Initialize its submodules
+## 5. Initialize submodules
 
 ```bash
 git submodule update --init
 ```
 
-## 6. In the root of `pulp_installer` create a new file named `local.dev-config.yml` and paste the following contents.
+## 6. In the root of `pulp_installer` create a new file named `local.dev-config.yml`, and paste the following contents:
 
-`local.dev-config.yml`  (you can get it here: https://gist.github.com/rochacbruno/75c363eab2dff62f9d48cba47535c072)
 ```yaml
 ---
 # Pulp Source
 pulp_source_dir: "/home/vagrant/devel/pulpcore"
 pulp_pip_editable: true
 pulp_git_url: https://github.com/pulp/pulpcore.git
-pulp_git_revision: "3.11"
+pulp_git_revision: "3.14.4"
 
 # Pulp plugins and Python libs
 pulp_install_plugins:
   pulp-ansible:
     source_dir: "/home/vagrant/devel/pulp_ansible"
-    git_url: https://github.com/pulp/pulp_ansible.git
-    git_revision: "0.7.3"
   pulp-container:
     source_dir: "/home/vagrant/devel/pulp_container"
-    git_url: https://github.com/pulp/pulp_container.git
-    git_revision: "2.5.3"
   galaxy-importer:
     source_dir: "/home/vagrant/devel/galaxy-importer"
-    git_url: https://github.com/ansible/galaxy-importer.git
-    git_revision: "v0.3.2"
   galaxy-ng:
     source_dir: "/home/vagrant/devel/galaxy_ng"
 
 # Pulp configuration
-pulpcore_version: 3.11
+pulpcore_version: 3.14.4
 pulp_devel_supplement_bashrc: true
 pulp_default_admin_password: password
 pulp_webserver_disable_https: true
@@ -206,7 +198,7 @@ You can use the virtualbox application or virt-manager to check the state of the
 
 > **WARNING** Vagrant silently ignores `--provider=...` if user before `up`. The right syntax is `vagrant up --provider=...`, not ~~`vagrant --provider=... up`~~.
 
-## 9. Acessing Galaxy NG and PULP
+## 9. Access Galaxy NG and PULP
 
 
 **Pulp-Installer** will expose the services on the DNS `<box-name>.localhost.example.com` for example, if you installed on a fedora system 
