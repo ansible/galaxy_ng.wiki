@@ -177,7 +177,7 @@ __galaxy_lock_requirements: '0'
 
 > **WARNING:** When provisioning the VM you can see errors such as `Version Conflict Error` and those errors are all related to set the correct version/branch/tag on each repo.
 
-## 8. Start the vagrant VM 
+## 7. Start the vagrant VM 
 
 Use of the the [available boxes](https://pulp-installer.readthedocs.io/en/latest/pulplift/#available-boxes) or run `vagrant status` to see the list of available boxes.
 
@@ -200,7 +200,7 @@ You can use the virtualbox application or virt-manager to check the state of the
 
 > **WARNING** Vagrant silently ignores `--provider=...` if user before `up`. The right syntax is `vagrant up --provider=...`, not ~~`vagrant --provider=... up`~~.
 
-## 9. Access Galaxy NG and PULP
+## 8. Access Galaxy NG and PULP
 
 
 **Pulp-Installer** will expose the services on the DNS `<box-name>.localhost.example.com` for example, if you installed on a fedora system 
@@ -221,7 +221,7 @@ To enter the **SSH** just run `vagrant ssh pulp3-source-fedora33`
 The http server will either listen on `http://pulp3-source-fedora33.localhost.example.com` (port 80), or on `http://localhost:8080`. (This *probably* depends on the chosen vagrant provider?)
 
 
-## 10. Optional - Switch to the source version of `galaxy-importer` by doing the following:
+## 9. Optional - Switch to the source version of `galaxy-importer` by doing the following:
 
     ```
     ## SSH into the vagrant box: 
@@ -234,7 +234,7 @@ The http server will either listen on `http://pulp3-source-fedora33.localhost.ex
     $ prestart
     ```
 
-## 11. Optional - Enable running `ansible-test` during Collection import:
+## 10. Optional - Enable running `ansible-test` during Collection import:
 
     ```
     # SSH into the vagrant guest:
