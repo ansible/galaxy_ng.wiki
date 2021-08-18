@@ -5,12 +5,12 @@
 ### Permissions
 
 Every object in a GalaxyNG has at least four permissions created for it by default:
-- Add: grants the ability to delete objects of that class
+- Add: grants the ability to add objects of that class
 - Delete: grants the ability to delete objects of that class
 - View: grants the ability to view objects of that class
 - Update: grants the ability to update objects of that class
 
-Additional custom permissions can also be created for objects. For example, the `namespace` object has the "Upload to namespace" custom permission that we have defined to grant users to upload collections to a specific namespace.
+Additional custom permissions can also be created for objects. For example, the `namespace` object has the "Upload to namespace" custom permission that we have defined to allow users to upload collections to a specific namespace.
 
 
 ### Permission Assignment
