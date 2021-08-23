@@ -15,11 +15,10 @@ You will be using the Pulp Installer to complete the installation, so please rev
 
 ## Installation steps
 
-1. Install the Pulp Installer and Ansible Galaxy collections:
+1. Install the Pulp Installer:
 
     ```
     $ ansible-galaxy collection install pulp.pulp_installer
-    $ ansible-galaxy collection install ansible.galaxy_collection
     ```
 
 2. Clone the gist containing Ansible playbooks and variable files needed to complete the install into a directory called `example`:
