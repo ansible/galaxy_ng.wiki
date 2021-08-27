@@ -12,6 +12,13 @@ By default, the development environment is configured to run in *insights* mode,
 
     COMPOSE_PROFILE=standalone
 
+If you want to run in standalone mode while using Keycloak to provide single sign-on with an LDAP server you'll want to switch it to *standalone-keycloak* mode by modifying your ``.compose.env`` file, and setting the ``COMPOSE_PROFILE`` variable to ``standalone-keycloak``, as shown in the following example: 
+
+.. code-block:: console
+
+    COMPOSE_PROFILE=standalone-keycloak
+
+
 Enable the UI
 -------------
 If you would like to develop using the UI, simply do the following:
@@ -71,56 +78,28 @@ Next, run the following steps to build your local development environment:
 
      $ ./compose run --rm api manage migrate
 
-#. Import initial data:
+#. If using *standalone-keycloak* you will need to initialize your Keycloak instance before starting the remaining services.
 
-   Default way (via fixture):
+   #. Start the Keycloak instance and dependencies
 
-   .. code-block:: console
+      .. code-block:: console
    
-       $ ./compose run --rm -e PULP_FIXTURE_DIRS='["/src/galaxy_ng/dev/automation-hub"]' \
-        api manage loaddata initial_data.json
+        $ ./compose up -d keycloak kc-postgres ldap
 
-   Alternative way (manually):
+   #. Bootstrap the Keycloak instance with a Realm and Client then capture the needed public key
 
-   #. Create superuser.
+      .. code-block:: console
+   
+        $ ansible-playbook ./dev/standalone-keycloak/keycloak-playbook.yaml
 
-      Default username and password used for development environment is `admin` \ `admin`. If you want to use a different password, make sure to update `X_PULP_API_PASSWORD` in `galaxy_ng/app/settings.py`.
+   #. Update your ``.compose.env`` file with the public key found at the end of the playbook run
 
       .. code-block:: console
 
-        $ ./compose run --rm api manage createsuperuser
+        SOCIAL_AUTH_KEYCLOAK_PUBLIC_KEY="keycloak-public-key"
 
-      Example output:
+   #. Assign a user to be a ``hubadmin`` in Keycloak by login into the instance with the admin credential and assigning the automation-hub client role to a user. Otherwise you will need to login to the Django admin console with non-Keycloak users.
 
-      .. code-block:: text 
-
-        Username: admin
-        Email address: admin@example.com
-        Password:
-        Password (again):
-        The password is too similar to the username.
-        This password is too short. It must contain at least 8 characters.
-        This password is too common.
-        Bypass password validation and create user anyway? [y/N]: y
-        Superuser created successfully.
-
-   #. Create `pulp_ansible` repository and distribution
-
-      Open Django shell.
-
-      .. code-block:: console
-
-        $ ./compose run --rm api manage shell
-
-      Execute the following code:
-
-      .. code-block:: python
-
-        >>> from pulp_ansible.app.models import AnsibleRepository, AnsibleDistribution
-        >>> repo = AnsibleRepository.objects.create(name='published')
-        >>> AnsibleDistribution.objects.create(name='published', base_path='published', repository=repo)
-        <AnsibleDistribution: published>
-        >>> # Press <CTRL+D> to exit.
 
 #. Start services
 
