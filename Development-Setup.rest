@@ -264,3 +264,15 @@ Debugging
 ---------
 
 https://github.com/ansible/galaxy_ng/wiki/Debugging-with-PDB
+
+
+Add galaxy-importer.cfg to dev environment
+------------------------------------------
+
+To set your own galaxy-importer.cfg, add something like this to ``/dev/Dockerfile.base``:
+```
+RUN mkdir /etc/galaxy-importer \
+    && printf "[galaxy-importer]\n \
+REQUIRE_V1_OR_GREATER = True\n \
+LOG_LEVEL_MAIN = INFO\n" | tee /etc/galaxy-importer/galaxy-importer.cfg
+```
