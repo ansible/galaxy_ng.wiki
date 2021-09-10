@@ -91,12 +91,13 @@ Next, run the following steps to build your local development environment:
       .. code-block:: console
    
         $ ansible-playbook ./dev/standalone-keycloak/keycloak-playbook.yaml
+        # Try again if it fails at the first run, services might not be available yet.
 
    #. Update your ``.compose.env`` file with the public key found at the end of the playbook run
 
       .. code-block:: console
 
-        SOCIAL_AUTH_KEYCLOAK_PUBLIC_KEY="keycloak-public-key"
+        PULP_SOCIAL_AUTH_KEYCLOAK_PUBLIC_KEY="keycloak-public-key"
 
    #. Assign a user to be a ``hubadmin`` in Keycloak by login into the instance with the admin credential and assigning the automation-hub client role to a user. Otherwise you will need to login to the Django admin console with non-Keycloak users.
 
