@@ -12,7 +12,7 @@ By default, the development environment is configured to run in *insights* mode,
 
     COMPOSE_PROFILE=standalone
 
-If you want to run in standalone mode while using Keycloak to provide single sign-on with an LDAP server you'll want to switch it to *standalone-keycloak* mode by modifying your ``.compose.env`` file, and setting the ``COMPOSE_PROFILE`` variable to ``standalone-keycloak``, as shown in the following example: 
+If you want to run in standalone mode while using Keycloak to provide single sign-on with a `pre-populated LDAP server <https://github.com/rroemhild/docker-test-openldap>`_ you'll want to switch it to *standalone-keycloak* mode by modifying your ``.compose.env`` file, and setting the ``COMPOSE_PROFILE`` variable to ``standalone-keycloak``, as shown in the following example: 
 
 .. code-block:: console
 
@@ -78,30 +78,6 @@ Next, run the following steps to build your local development environment:
 
      $ ./compose run --rm api manage migrate
 
-#. If using *standalone-keycloak* you will need to initialize your Keycloak instance before starting the remaining services.
-
-   #. Start the Keycloak instance and dependencies
-
-      .. code-block:: console
-   
-        $ ./compose up -d keycloak kc-postgres ldap
-
-   #. Bootstrap the Keycloak instance with a Realm and Client then capture the needed public key
-
-      .. code-block:: console
-   
-        $ ansible-playbook ./dev/standalone-keycloak/keycloak-playbook.yaml
-        # Try again if it fails at the first run, services might not be available yet.
-
-   #. Update your ``.compose.env`` file with the public key found at the end of the playbook run
-
-      .. code-block:: console
-
-        PULP_SOCIAL_AUTH_KEYCLOAK_PUBLIC_KEY="keycloak-public-key"
-
-   #. Assign a user to be a ``hubadmin`` in Keycloak by login into the instance with the admin credential and assigning the automation-hub client role to a user. Otherwise you will need to login to the Django admin console with non-Keycloak users.
-
-
 #. Start services
 
    In background:
@@ -115,6 +91,38 @@ Next, run the following steps to build your local development environment:
    .. code-block:: console
 
      $ ./compose up
+
+Using Keycloak
+--------------
+
+If using ``standalone-keycloak`` you will need to initialize your Keycloak instance before running migrations and starting the remaining services.
+
+#. Start the Keycloak instance and dependencies
+
+   .. code-block:: console
+   
+     $ ./compose up -d keycloak kc-postgres ldap
+
+#. Bootstrap the Keycloak instance with a Realm and Client then capture the needed public key
+
+   .. code-block:: console
+   
+     $ ansible-playbook ./dev/standalone-keycloak/keycloak-playbook.yaml
+     # Try again if it fails at the first run, services might not be available yet.
+
+#. Update your ``.compose.env`` file with the public key found at the end of the playbook run
+
+   .. code-block:: console
+
+     PULP_SOCIAL_AUTH_KEYCLOAK_PUBLIC_KEY="keycloak-public-key"
+
+After the standard development set up steps, when you access http://localhost:8002 it will redirect to a Keycloak Open ID Connect flow login page, where you can login with one of the development SSO user's credentials (the password is the username). If you want to login with non-Keycloak users, you need to use the `Django admin console <http://localhost:5001/automation-hub/admin/>`_.
+
+If you want to login as a superuser, you can do one of two things:
+
+#. Login to the `Django admin console <http://localhost:5001/automation-hub/admin/>`_ with the admin user
+
+#. Login to the `Keycloak instance <http://localhost:8080/>`_ to edit the LDAP user's roles: Choose a development SSO user, select Role Mappings > Client Roles > automation-hub and add the ``hubadmin`` role. A user is associated with the appropriate group(s) using the user_group pipeline.
 
 Post Build Setup
 ----------------
