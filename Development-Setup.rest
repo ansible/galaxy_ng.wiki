@@ -122,7 +122,7 @@ If you want to login as a superuser, you can do one of two things:
 
 #. Login to the `Django admin console <http://localhost:5001/automation-hub/admin/>`_ with the admin user
 
-#. Login to the `Keycloak instance <http://localhost:8080/>`_ to edit the LDAP user's roles: Choose a development SSO user, select Role Mappings > Client Roles > automation-hub and add the ``hubadmin`` role. A user is associated with the appropriate group(s) using the user_group pipeline.
+#. Login to the `Keycloak instance <http://localhost:8080/>`_ with admin/admin to edit the LDAP user's roles: Choose a development SSO user, select Role Mappings > Client Roles > automation-hub and add the ``hubadmin`` role. A user is associated with the appropriate group(s) using the user_group pipeline.
 
 Post Build Setup
 ----------------
