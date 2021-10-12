@@ -17,7 +17,7 @@
 - **Significant changes to the UI**: Users expect the functionality of stable releases to remain unchanged. Making major changes to the user experience breaks that expectation.
 
 ### Changes that should not be backported without a good reason
-- **New features**: generally speaking, new features should be reserved for new releases. However, in some instances minor features may be back ported if they are requested by product management as long as the don't violate any of the constraints listed above
+- **New features**: generally speaking, new features should be reserved for new releases. However, in some instances minor features may be backported if they are requested by product management as long as the don't violate any of the constraints listed above
 
 ### Changes that should always be backported
 - **Security fixes that affect previous versions**
@@ -34,3 +34,9 @@ Simply add the `backport-x.y` label to any pull request and Patchback will autom
 Once a commit has been merged into the corresponding stable branch, please add the `backported-x.y` label to the original pull request to indicate that it has been backported.
 
 See https://github.com/ansible/ansible-hub-ui/pull/422 as an example of a PR that has been backported to version 4.2 and 4.3.
+
+## Do I need reviews on backported PRs?
+
+If patchback can backport the PR without an merge conflicts, then no reviews are required and the PR can be merged as soon as CI passes.
+
+If there are merge conflicts, then backport PRs must be reviewed by another member of the team.
