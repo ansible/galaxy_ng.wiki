@@ -175,8 +175,6 @@ chmod og-rw ~/.netrc
 And variables needed by Unittest base class
 
 ```bash
-export PULP_URL=http://0.0.0.0:5001
-export PULP_API_TEST_PASSWORD=admin
 export PULP_GALAXY_API_PATH_PREFIX=/api/automation-hub/
 ```
 
@@ -271,7 +269,7 @@ class CreateNamespaceTestCase(TestCaseUsingBindings):
         # delete namespace
         # namespace_api does not support delete, so we can use the smash_client directly
         response = self.smash_client.delete(
-            "/api/automation-hub/v3/namespaces/" + namespace.name
+            f"{self.galaxy_api_prefix}/v3/namespaces/{namespace.name}"
         )
         self.assertEqual(response.status_code, 204)
 
