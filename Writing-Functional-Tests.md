@@ -42,6 +42,8 @@ created from the feature user stories or from test plans developed to find bugs 
 
 # Preparing the testing environment
 
+> **NOTE** This guide assumes that the container based dev environment is in use, most of the instructions here might work on vagrant environment and some are already configured.
+
 ## Prerequisites to run the functional tests locally
 
 > **NOTE**: If you just want to write functional tests to run on Github Actions CI skip this section, and go to [Writing functional tests](#Writing-functional-tests) at the end of this page.
