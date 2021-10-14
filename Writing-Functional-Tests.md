@@ -73,9 +73,9 @@ pip install -r functest_requirements.txt
 
 ### Installing Pulp Bindings
 
-You also need to install the pulp bindings, this is a set f Python objects that point to the Pulp and Galaxy APIs and have to be regenerated every time the OpenAPI spec is changed.
+You also need to install the pulp bindings, this is a set of Python objects that points to the Pulp and Galaxy APIs and have to be regenerated every time the OpenAPI spec is changed.
 
-Export some environment variables to isntall the correct versions matching the running system.
+Export some environment variables to install the correct versions matching the running system.
 
 ```bash
 export PULP_URL=http://0.0.0.0:5001  # reachable API address
@@ -98,10 +98,12 @@ pip install pulp-container-client==$CONTAINER_VERSION
 
 > **NOTE**: If pip install fails, you can try to generate each the pulp bindings manually from the source code, that can happen if there is an unreleased version of the Pulp API (ex: when you are running on a main branch)
 
-#### Generate and isntall bindings for Galaxy
+#### Generate and install bindings for Galaxy
 
 ```bash
 # On the same folder where galaxy_ng, pulpcore, pulp_ansible, pulp_container is located
+# skip if you already have the pulp-openpi-generator repo (ensure the repo is up to date)
+
 git clone --depth=1 https://github.com/pulp/pulp-openapi-generator.git
 ```
 
@@ -206,12 +208,12 @@ def test_something():
     assert 1 == 1
 ```
 
-## As a class (unittest style)
+## As a class (unittest style) **Recommended**
 
 As this inherits from TestCaseUsingBindings, it will have access to the bindings and the pre configured clients, so more utilities will be available.
 
 - `from pulp_smash.pulp3.bindings import delete_orphans` - allows to delete orphans
-- `cls.namespace_api` - allows to access the namespace API to perform CRUD operations
+- `cls.namespace_api` - allows to access the namespace API to perform create and list operations
 - `cls.collections_api`  - allows to access the collections API to perform CRUD operations
 - `cls.sync_config_api` - allows to access the sync config API to perform sync and remote config
 - `cls.smash_client` - An http client pre-configured with credentials and token.
@@ -245,8 +247,6 @@ Save this file on: `galaxy_ng/tests/functional/cli/test_namespace_create.py`
 ```py
 import string
 import random
-from pulp_smash.pulp3.bindings import delete_orphans
-from pulp_smash.utils import http_get
 
 from galaxy_ng.tests.functional.utils import TestCaseUsingBindings
 from galaxy_ng.tests.functional.utils import set_up_module as setUpModule  # noqa:F401
