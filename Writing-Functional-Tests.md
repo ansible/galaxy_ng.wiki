@@ -75,7 +75,7 @@ pip install -r functest_requirements.txt
 
 ### Installing Pulp Bindings
 
-> **NOTE:** httpie is needed for the next steps
+> **NOTE:** httpie is needed (`dnf install httpie | yay -S httpie |  etc...`) for the next steps
 
 Config for httpie
 
