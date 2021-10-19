@@ -223,6 +223,8 @@ As this inherits from TestCaseUsingBindings, it will have access to the bindings
 
 That base class can be extended to include more utilities https://github.dev/ansible/galaxy_ng/blob/7119816b00151916ba83d898e4d6b1d02e82ddfe/galaxy_ng/tests/functional/utils.py#L162-L162 
 
+More info about the methods available on pulp bindings -> https://hackmd.io/@pulp/bindings 
+
 ```py
 class TestSomething(TestCaseUsingBindings):
     def test_something(self):
