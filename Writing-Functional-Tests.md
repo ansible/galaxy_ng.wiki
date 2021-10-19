@@ -75,6 +75,19 @@ pip install -r functest_requirements.txt
 
 ### Installing Pulp Bindings
 
+> **NOTE:** httpie is needed for the next steps
+
+Config for httpie
+
+```bash
+echo "machine 0.0.0.0
+login admin
+password admin
+" >> ~/.netrc
+
+chmod og-rw ~/.netrc
+```
+
 You also need to install the pulp bindings, this is a set of Python objects that points to the Pulp and Galaxy APIs and have to be regenerated every time the OpenAPI spec is changed.
 
 Export some environment variables to install the correct versions matching the running system.
@@ -161,17 +174,6 @@ Save this content on `~/.config/pulp_smash/settings.json`
     }
   ]
 }
-```
-
-And run this to allow bindings to access the API
-
-```bash
-echo "machine 0.0.0.0
-login admin
-password admin
-" >> ~/.netrc
-
-chmod og-rw ~/.netrc
 ```
 
 And variables needed by Unittest base class
