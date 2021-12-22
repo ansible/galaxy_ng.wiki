@@ -11,7 +11,10 @@ Future iterations will include support for installing from RPMs and installing t
 - [Working with the importer](#Working-with-the-importer)
 
 ## Requirements
+Requires Ansible 2.10+
+
 You will be using the Pulp Installer to complete the installation, so please review the requirements at [the Pulp Installer project](https://github.com/pulp/pulp_installer#system-requirements).
+
 
 ## Installation steps
 
