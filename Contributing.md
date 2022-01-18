@@ -51,7 +51,7 @@ The maximum line length for python source code is **100** characters.
 ### galaxy_ng
 * In `galaxy_ng` contributions for bugfixes and features should be made to our default branch `master`
 * On-prem releases will come from a `stable/x.y` branch and use tag format `x.y.z`, examples: `4.2.0` `4.2.1` `4.3.0`
-* Cloud releases will come from the `stable` branch and use tag format `x.ycloud##` using current `x.y` from [`__init__.py`](https://github.com/ansible/galaxy_ng/blob/master/galaxy_ng/app/__init__.py), examples: `4.4cloud03`, `4.5cloud01`
+* Cloud releases will come from the `master` branch and use tag format `cloud-YYYY-MM-DD`
 
 #### Environment notes
 * The Red Hat CI environment deploys from `master`
