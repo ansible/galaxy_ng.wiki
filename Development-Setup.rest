@@ -124,24 +124,6 @@ If you want to login as a superuser, you can do one of two things:
 
 #. Login to the `Keycloak instance <http://localhost:8080/>`_ with admin/admin to edit the LDAP user's roles: Choose a development SSO user, select Role Mappings > Client Roles > automation-hub and add the ``hubadmin`` role. A user is associated with the appropriate group(s) using the user_group pipeline.
 
-Post Build Setup
-----------------
-
-- Assign user to the `system:partner-engineers` group.
-
-  #. Start Django shell::
-    
-     ./compose run --rm api manage shell
-
-  #. Use the following commands:
-
-     .. code-block:: python
-
-        >>> from galaxy_ng.app.models.auth import User, Group
-        >>> user = User.objects.get(username="admin")
-        >>> pe_group = Group.objects.get(name="system:partner-engineers")
-        >>> user.groups.add(pe_group)
-        >>> user.save()
 
 Push Container Images
 ---------------------
