@@ -23,7 +23,7 @@ In other words, integration tests are to run at the same level as a user or exte
 ## Setting local environment to run integration tests
 
 1. Run your system normally, e.g: `./compose up`
-2. With system running set the testing admin token with `make docker/loadtoken` that will set auth token to a fixed known value for tests.
+2. With system running set the testing admin token with `make docker/loadtoken` and `make docker/load_test_data` that will set auth token to a fixed known value for tests and initialize test data.
 3. export environment variable `export HUB_LOCAL=1`
 4. Run integration tests using pytest via `RUN_INTEGRATION` help script.
     - This command can accept any argument accepted by `pytest`
