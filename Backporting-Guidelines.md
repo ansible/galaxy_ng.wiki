@@ -25,7 +25,9 @@
 
 ## What versions should I backport changes to?
 
-All versions that are affected by issue the PR is trying to address except for versions that are end of life. EOL versions should never receive updates.
+The latest stable version should receive all bugfixes from master. Older versions will only receive critical bug fixes and security fixes.
+
+Critical bug fixes are defined as any bug that prevents users from accessing a supported feature of galaxy ng with no possible workaround.
 
 ## How do I backport a PR?
 
