@@ -40,6 +40,8 @@ If you would like to develop using the UI, simply do the following:
 
 #. Complete the rest of the steps in the next section. Once everything is running the UI can be accessed at http://localhost:8002
 
+NOTE: There is no default user or password. `make docker/loaddata` will create an admin/admin user.
+
 ------------------------------
 Access the UI in insights mode
 ------------------------------
