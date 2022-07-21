@@ -1,3 +1,10 @@
+Quick Start
+-----------
+Follow our github action workflow to spin up the development stack in a way that is continuously tested.
+
+https://github.com/ansible/galaxy_ng/blob/master/.github/workflows/ci_standalone.yml
+
+
 Getting Started
 ---------------
 Our containerized development environment configuration is loaded from the ``.compose.env`` script. You'll first need to configure it, and the easiest way to do that is by copying an example script ``.compose.env.example``:
