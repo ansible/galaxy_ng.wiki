@@ -10,4 +10,10 @@ Example to upgrade `pulpcore`:
   * To determine the revision of plugin_template that was used to generate the current tree, check the value in `galaxy_ng/.github/template_gitref`. The end of the value is the shasum for the revision of plugin_template last used.
   * For stable backports, you will likely stick with the same revision of plugin template referenced in `template_gitref`
 * `plugin_template` and `galaxy_ng` dirs should share same parent dir
-* Edit `template_config.yml` within `galaxy_ng` repo, then run `./plugin-template --github galaxy_ng` from the root of the `pulp/plugin_template` repo, which will regenerate all the CI files inside `galaxy_ng`
+  * NOTE: 
+* Edit `template_config.yml` within `galaxy_ng` repo
+  * NOTE: It's possible running `plugin-template` will add new files into galaxy_ng that are not currently included in git.
+     * To help catch any new files, it helps to run `plugin-template` against a fresh clean checkout of galaxy_ng checked to correct branch.
+  * Then run `./plugin-template --github galaxy_ng` from the root of the `pulp/plugin_template` repo, which will regenerate all the CI files inside `galaxy_ng`
+  * A `git status -u` in the fresh galaxy_ng checkout should show you any new files that the plugin template added.
+    * The new files need to be `git add`'ed to the galaxy_ng repo and committed.
