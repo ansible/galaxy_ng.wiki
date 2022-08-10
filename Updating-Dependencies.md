@@ -7,8 +7,8 @@ Example to upgrade `pulpcore`:
 * Run `make requirements/no-pip-upgrade` to update all the `requirements/requirements.*.txt` files (without asking `pip` for the latest version of any deps)
 * Update the `pulp/plugin_template` repo.
   * For stable backports, this will probably mean using an older revision of the template
-  * To determine the revision of plugin_template that was used to generate the current tree, check the value in `galaxy_ng/.github/template_gitref`. The end of the value is the shasum for the revision of plugin_template last used.
-  * For stable backports, you will likely stick with the same revision of plugin template referenced in `template_gitref`
+    * To determine the revision of plugin_template that was used to generate the current tree, check the value in `galaxy_ng/.github/template_gitref`. The end of the value is the shasum for the revision of plugin_template last used.
+    * For stable backports, you will likely stick with the same revision of plugin template referenced in `template_gitref`
 * `plugin_template` and `galaxy_ng` dirs should share same parent dir
   * NOTE: 
 * Edit `template_config.yml` within `galaxy_ng` repo
