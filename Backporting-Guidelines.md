@@ -19,15 +19,13 @@
 ### Changes that should not be backported without a good reason
 - **New features**: generally speaking, new features should be reserved for new releases. However, in some instances minor features may be backported if they are requested by product management as long as the don't violate any of the constraints listed above
 
-### Changes that should always be backported
-- **Security fixes that affect previous versions**
-- **Bug fixes that affect previous versions**
-
-## What versions should I backport changes to?
-
-The latest stable version should receive all bugfixes from master. Older versions will only receive critical bug fixes and security fixes.
-
-Critical bug fixes are defined as any bug that prevents users from accessing a supported feature of galaxy ng with no possible workaround.
+### Check Jira issue priority to see if change should be backported to specific stable branch
+- Each `stable-x.y` branch has a support level that changes over time per [life cycle](https://access.redhat.com/support/policy/updates/ansible-automation-platform)
+- Each support level gets updates based on fix severity, we mapped those to Jira priorities
+- These support levels should only get updates from Jira issues with these Jira "Priority" types
+  - **Full Support**: Blocker, Critical, Major
+  - **Maintenance Support 1**: Blocker, Critical
+  - **Maintenance Support 2**: Blocker
 
 ## How do I backport a PR?
 
