@@ -1,0 +1,1 @@
+See [https://ansible.readthedocs.io/projects/galaxy-ng/en/latest/dev/getting_started/](https://ansible.readthedocs.io/projects/galaxy-ng/en/latest/dev/getting_started/)
