@@ -1,3 +1,6 @@
+> **IMPORTANT** this page is OUTDATED see [https://ansible.readthedocs.io/projects/galaxy-ng/en/latest/dev/getting_started/](https://ansible.readthedocs.io/projects/galaxy-ng/en/latest/dev/getting_started/)
+
+
 # How to DEBUG Galaxy API running on container
 
 As galaxy_ng dev environment runs on containers and the API starts with
